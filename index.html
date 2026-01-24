@@ -199,7 +199,7 @@
             opacity: 0.9;
         }
 
-        /* --- SEARCH BOX --- */
+        /* --- SEARCH BOX FORM --- */
         .search-box {
             background: var(--white);
             padding: 20px;
@@ -213,6 +213,22 @@
             margin: -50px auto 50px;
             position: relative;
             z-index: 10;
+        }
+
+        .trip-options {
+            width: 100%;
+            display: flex;
+            gap: 20px;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .trip-options label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
         }
 
         .search-input {
@@ -233,6 +249,12 @@
             border: 1px solid #eee;
             border-radius: 5px;
             outline: none;
+        }
+
+        .search-input input:disabled {
+            background-color: #f0f0f0;
+            cursor: not-allowed;
+            color: #ccc;
         }
 
         .search-btn {
@@ -416,9 +438,7 @@
             
             .hero h1 { font-size: 2.5rem; }
             
-            /* --- UPDATED MOBILE HERO BACKGROUND --- */
-            /* cover = maintains ratio (no distortion) */
-            /* 75% center = shifts image right to keep wing visible */
+            /* Mobile background fix */
             .hero {
                 background-size: cover; 
                 background-position: 75% center;
@@ -460,29 +480,47 @@
     </section>
 
     <div class="container">
-        <div class="search-box scroll-hidden delay-200">
+        <form action="https://formsubmit.co/awwabalimirza56@gmail.com" method="POST" class="search-box scroll-hidden delay-200">
+            
+            <input type="hidden" name="_subject" value="New Flight Quote Request!">
+            
+            <div class="trip-options">
+                <label>
+                    <input type="radio" name="trip_type" value="Round Trip" checked onclick="toggleTripType()"> 
+                    Round Trip
+                </label>
+                <label>
+                    <input type="radio" name="trip_type" value="One Way" onclick="toggleTripType()"> 
+                    One Way
+                </label>
+            </div>
+
             <div class="search-input">
                 <label>Destination</label>
-                <input type="text" placeholder="Where to?">
+                <input type="text" name="destination" list="world-cities" placeholder="Search City (e.g. Dubai, London)" required>
+                <datalist id="world-cities">
+                    </datalist>
             </div>
             <div class="search-input">
                 <label>Check In</label>
-                <input type="date">
+                <input type="date" name="check_in" required>
             </div>
             <div class="search-input">
                 <label>Check Out</label>
-                <input type="date">
+                <input type="date" id="check-out-date" name="check_out">
             </div>
             <div class="search-input">
-                <label>Guests</label>
-                <select>
-                    <option>1 Person</option>
-                    <option>2 People</option>
-                    <option>Family (3+)</option>
+                <label>Passengers</label>
+                <select name="passengers">
+                    <option>1 Traveler</option>
+                    <option>2 Travelers</option>
+                    <option>3 Travelers</option>
+                    <option>4 Travelers</option>
+                    <option>5+ Travelers</option>
                 </select>
             </div>
-            <button class="search-btn">Search</button>
-        </div>
+            <button type="submit" class="search-btn">Request Quote</button>
+        </form>
     </div>
 
     <section class="features" id="about">
@@ -592,7 +630,6 @@
             navLinks.classList.toggle('active');
         });
 
-        // Smooth Scroll
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
@@ -602,7 +639,22 @@
             });
         });
 
-        // Scroll Animation Logic (Intersection Observer)
+        // Toggle Trip Type Logic
+        function toggleTripType() {
+            const tripType = document.querySelector('input[name="trip_type"]:checked').value;
+            const checkoutInput = document.getElementById('check-out-date');
+            
+            if (tripType === 'One Way') {
+                checkoutInput.disabled = true;
+                checkoutInput.value = ''; 
+                checkoutInput.required = false; 
+            } else {
+                checkoutInput.disabled = false;
+                checkoutInput.required = true; 
+            }
+        }
+
+        // Scroll Animation Logic
         const observerOptions = {
             root: null,
             rootMargin: '0px',
@@ -619,6 +671,43 @@
 
         const hiddenElements = document.querySelectorAll('.scroll-hidden');
         hiddenElements.forEach((el) => observer.observe(el));
+
+        // --- STATIC CITY DATABASE ---
+        const citiesList = [
+            "Makkah, Saudi Arabia", "Madinah, Saudi Arabia", "Riyadh, Saudi Arabia", "Jeddah, Saudi Arabia",
+            "London, UK", "Manchester, UK", "Birmingham, UK", "Liverpool, UK",
+            "New York, USA", "Los Angeles, USA", "Chicago, USA", "Houston, USA", "Miami, USA",
+            "Dubai, UAE", "Abu Dhabi, UAE", "Sharjah, UAE",
+            "Paris, France", "Nice, France", "Lyon, France",
+            "Karachi, Pakistan", "Lahore, Pakistan", "Islamabad, Pakistan", "Peshawar, Pakistan",
+            "Istanbul, Turkey", "Antalya, Turkey", "Ankara, Turkey",
+            "Toronto, Canada", "Vancouver, Canada", "Montreal, Canada",
+            "Sydney, Australia", "Melbourne, Australia", "Perth, Australia",
+            "Tokyo, Japan", "Osaka, Japan", "Kyoto, Japan",
+            "Bangkok, Thailand", "Phuket, Thailand",
+            "Singapore, Singapore",
+            "Kuala Lumpur, Malaysia", "Bali, Indonesia", "Jakarta, Indonesia",
+            "Beijing, China", "Shanghai, China", "Hong Kong",
+            "Mumbai, India", "Delhi, India", "Bangalore, India",
+            "Berlin, Germany", "Munich, Germany", "Frankfurt, Germany",
+            "Rome, Italy", "Milan, Italy", "Venice, Italy",
+            "Barcelona, Spain", "Madrid, Spain",
+            "Amsterdam, Netherlands",
+            "Zurich, Switzerland", "Geneva, Switzerland",
+            "Moscow, Russia", "Saint Petersburg, Russia",
+            "Cairo, Egypt", "Sharm El Sheikh, Egypt",
+            "Doha, Qatar", "Bahrain", "Kuwait City, Kuwait", "Muscat, Oman",
+            "Cape Town, South Africa", "Johannesburg, South Africa",
+            "Rio de Janeiro, Brazil", "Sao Paulo, Brazil",
+            "Buenos Aires, Argentina", "Mexico City, Mexico"
+        ];
+
+        const dataList = document.getElementById('world-cities');
+        citiesList.forEach(city => {
+            const option = document.createElement('option');
+            option.value = city;
+            dataList.appendChild(option);
+        });
     </script>
 </body>
 </html>
