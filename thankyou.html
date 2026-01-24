@@ -6,6 +6,7 @@
     <title>Thank You | Blue Wings International</title>
     <style>
         :root {
+            /* Updated color to match your main site */
             --primary-blue: #00AEEF; 
             --text-dark: #333333;
             --white: #ffffff;
@@ -37,9 +38,17 @@
             width: 100%;
         }
         .icon {
-            font-size: 60px;
+            /* Removed font-size, added specific dimensions for SVG */
             color: var(--primary-blue);
             margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        /* NEW STYLE FOR THE SVG ICON */
+        .icon svg {
+            width: 80px;
+            height: 80px;
+            stroke-width: 1.5; /* Adjusts thickness of the lines */
         }
         h1 {
             color: var(--text-dark);
@@ -70,7 +79,9 @@
 <body>
 
     <div class="card">
-        <div class="icon">✈️</div>
+        <div class="icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" class="feather feather-send"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </div>
         <h1>Request Received!</h1>
         <p>Thank you for choosing Blue Wings International. We have received your flight request and our team will contact you shortly with the best quotes.</p>
         <a href="index.html" class="btn">Back to Home</a>
