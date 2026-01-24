@@ -180,6 +180,14 @@
             font-size: 1rem;
         }
 
+        /* --- SPECIFIC STYLE FOR MULTI-CITY PLANE --- */
+        .multi-city-row .plane-separator {
+            font-size: 1.5rem; 
+            width: 40px;
+            /* Lifts the plane up to align with input boxes */
+            margin-bottom: 12px; 
+        }
+
         .hidden { display: none !important; }
 
         .flight-group {
@@ -340,9 +348,19 @@
                 padding: 20px; 
             }
             .flight-row { flex-direction: column; gap: 10px; }
+            
             .multi-city-row { flex-direction: column; gap: 10px; } /* Stack inputs on mobile */
+            
             .flight-group { width: 100%; }
             .plane-separator { transform: rotate(90deg); margin: 10px 0; }
+            
+            /* Specific fix for multi-city plane on mobile: Reset margin & alignment */
+            .multi-city-row .plane-separator {
+                margin: 10px 0; 
+                width: 100%; 
+                margin-bottom: 10px;
+            }
+
             .bottom-row { grid-template-columns: 1fr; }
             .search-btn { width: 100%; margin-top: 10px; }
             /* Hide the spacer label on mobile */
@@ -639,6 +657,13 @@
                                 <label>Origin</label>
                                 <input type="text" name="Flight_${i}_Origin" list="world-cities" placeholder="From" required>
                             </div>
+                            
+                            <div class="plane-separator">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="currentColor" style="color:var(--primary-blue);">
+                                    <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                                </svg>
+                            </div>
+
                             <div class="input-wrapper">
                                 <label>Destination</label>
                                 <input type="text" name="Flight_${i}_Destination" list="world-cities" placeholder="To" required>
