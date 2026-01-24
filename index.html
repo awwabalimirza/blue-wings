@@ -252,7 +252,8 @@
 
         .bottom-row {
             display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
+            /* UPDATED: 4 columns for Name, Contact, Passengers, Submit */
+            grid-template-columns: repeat(4, 1fr);
             gap: 20px;
         }
 
@@ -406,7 +407,6 @@
             <input type="hidden" name="_captcha" value="false">
             <input type="hidden" name="_next" value="https://bluewingsinternational.vercel.app/thankyou.html">
             <input type="hidden" name="_cc" value="Mehar.ali.qureshi380@gmail.com">
-
             <div class="trip-options">
                 <label><input type="radio" name="trip_type" value="Round Trip" checked onclick="toggleTripType()"> Round Trip</label>
                 <label><input type="radio" name="trip_type" value="One Way" onclick="toggleTripType()"> One Way</label>
@@ -460,6 +460,14 @@
 
             <div class="bottom-row">
                 <div class="input-wrapper">
+                    <label>Full Name</label>
+                    <input type="text" name="name" placeholder="John Doe" required>
+                </div>
+                <div class="input-wrapper">
+                    <label>Contact No.</label>
+                    <input type="tel" name="contact_number" id="contact_number" placeholder="0300... or +923..." required>
+                </div>
+                <div class="input-wrapper">
                     <label>Passengers</label>
                     <select name="passengers">
                         <option>1 Traveler</option>
@@ -473,10 +481,6 @@
                         <option>9 Travelers</option>
                         <option>10 Travelers</option>
                     </select>
-                </div>
-                <div class="input-wrapper">
-                    <label>Contact No.</label>
-                    <input type="tel" name="contact_number" id="contact_number" placeholder="0300... or +923..." required>
                 </div>
                 <div class="input-wrapper">
                     <label style="visibility: hidden;">Spacer</label> 
@@ -659,7 +663,7 @@
                                 <input type="text" name="Flight_${i}_Origin" list="world-cities" placeholder="From" required>
                             </div>
                             
-                            <div class="plane-separator">
+                            <div class="plane-separator" style="font-size: 1.5rem; width: 40px;">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="currentColor" style="color:var(--primary-blue);">
                                     <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
                                 </svg>
