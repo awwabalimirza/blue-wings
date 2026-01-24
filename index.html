@@ -52,6 +52,16 @@
         .delay-200 { transition-delay: 200ms; }
         .delay-300 { transition-delay: 300ms; }
 
+        /* --- PLANE ANIMATION KEYFRAMES --- */
+        @keyframes fly-motion {
+            0% {
+                transform: translateX(-8px) translateY(2px); /* Start slightly back and down */
+            }
+            100% {
+                transform: translateX(8px) translateY(-2px); /* Fly forward and up */
+            }
+        }
+
         /* --- HEADER & NAVIGATION --- */
         header {
             background: var(--white);
@@ -69,7 +79,6 @@
             height: 80px;
             padding: 0 40px; 
             width: 100%;
-            position: relative; /* Needed for mobile menu positioning */
         }
 
         .logo-container { display: flex; align-items: center; gap: 10px; cursor: pointer; transition: var(--transition); }
@@ -93,20 +102,7 @@
         }
         .btn-primary:hover { background-color: var(--white); color: var(--primary-blue); }
 
-        /* HAMBURGER MENU STYLES */
-        .hamburger { 
-            display: none; 
-            cursor: pointer; 
-            font-size: 24px; 
-            z-index: 1001;
-            transition: transform 0.3s ease;
-        }
-        
-        /* Animation class for hamburger icon rotation */
-        .hamburger.active {
-            transform: rotate(90deg);
-            color: var(--primary-blue);
-        }
+        .hamburger { display: none; cursor: pointer; font-size: 24px; }
 
         /* --- HERO SECTION --- */
         .hero {
@@ -181,6 +177,12 @@
             color: var(--primary-blue);
             font-size: 2rem;
             width: 50px;
+        }
+
+        /* APPLYING ANIMATION TO THE PLANE ICON */
+        .plane-separator svg {
+            /* Runs fly-motion for 2 seconds, infinitely, back and forth */
+            animation: fly-motion 2s ease-in-out infinite alternate;
         }
 
         .input-wrapper { margin-bottom: 10px; width: 100%; }
@@ -261,39 +263,11 @@
         .footer-col ul li a:hover { color: var(--primary-blue); padding-left: 5px; }
         .copyright { text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; color: #64748b; }
 
-        /* --- MEDIA QUERIES (Mobile) --- */
+        /* --- MEDIA QUERIES --- */
         @media (max-width: 768px) {
-            
+            .nav-links { position: absolute; top: 80px; left: 0; width: 100%; background: var(--white); flex-direction: column; padding: 20px; text-align: center; box-shadow: 0 5px 10px rgba(0,0,0,0.1); display: none; }
+            .nav-links.active { display: flex; }
             .hamburger { display: block; }
-
-            /* MOBILE NAVIGATION ANIMATION */
-            .nav-links {
-                position: absolute;
-                top: 80px;
-                left: 0;
-                width: 100%;
-                background: var(--white);
-                flex-direction: column;
-                text-align: center;
-                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
-                
-                /* Animation Properties */
-                max-height: 0;           /* Initially collapsed */
-                opacity: 0;              /* Initially invisible */
-                overflow: hidden;        /* Hide content when collapsed */
-                transform: translateY(-20px); /* Start slightly higher */
-                transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth easing */
-                padding: 0; /* Remove padding when collapsed */
-                display: flex; /* Always flex, visibility handled by opacity/height */
-            }
-
-            .nav-links.active {
-                max-height: 400px;       /* Expand height */
-                opacity: 1;              /* Fade in */
-                transform: translateY(0);/* Slide down */
-                padding: 20px;           /* Restore padding */
-            }
-
             .hero h1 { font-size: 2.5rem; }
             .hero { background-size: cover; background-position: 75% center; }
             
@@ -319,15 +293,13 @@
                     <div class="logo-text" style="display:none;">blue<span>Wings</span></div>
                 </a>
             </div>
-            
             <ul class="nav-links">
-                <li><a href="#home" onclick="closeMenu()">Home</a></li>
-                <li><a href="#destinations" onclick="closeMenu()">Destinations</a></li>
-                <li><a href="#home" onclick="closeMenu()">Packages</a></li>
-                <li><a href="#about" onclick="closeMenu()">About Us</a></li>
-                <li><a href="#booking" class="btn-primary" onclick="closeMenu()">Book Now</a></li>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#destinations">Destinations</a></li>
+                <li><a href="#home">Packages</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#booking" class="btn-primary">Book Now</a></li>
             </ul>
-
             <div class="hamburger"><span>&#9776;</span></div>
         </nav>
     </header>
@@ -390,16 +362,16 @@
                 <div class="input-wrapper">
                     <label>Passengers</label>
                     <select name="passengers">
-                        <option>1 Traveler</option>
-                        <option>2 Travelers</option>
-                        <option>3 Travelers</option>
-                        <option>4 Travelers</option>
-                        <option>5 Travelers</option>
-                        <option>6 Travelers</option>
-                        <option>7 Travelers</option>
-                        <option>8 Travelers</option>
-                        <option>9 Travelers</option>
-                        <option>10 Travelers</option>
+                       <option>1 Traveler</option> 
+                       <option>2 Travelers</option> 
+                       <option>3 Travelers</option> 
+                       <option>4 Travelers</option> 
+                       <option>5 Travelers</option> 
+                       <option>6 Travelers</option> 
+                       <option>7 Travelers</option> 
+                       <option>8 Travelers</option> 
+                       <option>9 Travelers</option> 
+                       <option>10 Travelers</option>
                     </select>
                 </div>
                 <div class="input-wrapper">
@@ -498,18 +470,7 @@
     <script>
         const hamburger = document.querySelector('.hamburger');
         const navLinks = document.querySelector('.nav-links');
-
-        // Toggle Logic with Animation
-        hamburger.addEventListener('click', () => { 
-            navLinks.classList.toggle('active');
-            hamburger.classList.toggle('active'); // Rotates the icon
-        });
-
-        // Close menu when a link is clicked (UX best practice)
-        function closeMenu() {
-            navLinks.classList.remove('active');
-            hamburger.classList.remove('active');
-        }
+        hamburger.addEventListener('click', () => { navLinks.classList.toggle('active'); });
 
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
