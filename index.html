@@ -522,6 +522,12 @@
                     <option>5+ Travelers</option>
                 </select>
             </div>
+
+            <div class="search-input">
+                <label>Contact No.</label>
+                <input type="tel" name="contact_number" id="contact_number" placeholder="0300... or +923..." required>
+            </div>
+
             <button type="submit" class="search-btn">Request Quote</button>
         </form>
     </div>
@@ -656,6 +662,53 @@
                 checkoutInput.required = true; 
             }
         }
+
+        // --- CONTACT NUMBER VALIDATION ---
+        const contactInput = document.getElementById('contact_number');
+
+        contactInput.addEventListener('input', function() {
+            // 1. Clean Input: Allow + only at start, digits elsewhere
+            let val = this.value;
+            let firstChar = val.charAt(0);
+            
+            // Regex to allow digits only in the rest of the string
+            let rest = val.slice(1).replace(/[^0-9]/g, '');
+
+            if (firstChar === '+') {
+                this.value = '+' + rest;
+            } else if (/[0-9]/.test(firstChar)) {
+                this.value = firstChar + rest;
+            } else {
+                // If starts with non-digit and not +, clear it (or just use rest if valid)
+                this.value = rest; 
+            }
+
+            // 2. Real-time Validity Check
+            val = this.value; // Refresh value after cleaning
+            
+            if (val.startsWith('0')) {
+                // Starts with 0 -> Must be exactly 11 digits
+                if (val.length !== 11) {
+                    this.setCustomValidity("Number starting with 0 must be exactly 11 digits.");
+                } else {
+                    this.setCustomValidity("");
+                }
+            } else if (val.startsWith('+')) {
+                // Starts with + -> Must be exactly 13 chars
+                if (val.length !== 13) {
+                    this.setCustomValidity("Number starting with + must be exactly 13 characters.");
+                } else {
+                    this.setCustomValidity("");
+                }
+            } else {
+                // Handle empty or invalid start case
+                if (val.length > 0) {
+                     this.setCustomValidity("Must start with '0' or '+'");
+                } else {
+                     this.setCustomValidity(""); // Handled by 'required' attribute on submit
+                }
+            }
+        });
 
         // Scroll Animation Logic
         const observerOptions = {
