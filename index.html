@@ -263,9 +263,19 @@
         footer { background-color: #0f172a; color: var(--white); padding: 60px 0 20px; }
         .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
         .footer-col h4 { font-size: 1.2rem; margin-bottom: 20px; color: var(--primary-blue); }
+        
+        /* GENERAL FOOTER LINKS */
         .footer-col ul li { margin-bottom: 10px; }
         .footer-col ul li a { color: #cbd5e1; transition: var(--transition); }
         .footer-col ul li a:hover { color: var(--primary-blue); padding-left: 5px; }
+
+        /* NEW: CONTACT LIST SPECIFIC STYLES (ALIGNMENT FIX) */
+        .contact-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px; /* Spacing between Icon and Text */
+        }
+        
         .copyright { text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; color: #64748b; }
 
         /* --- MEDIA QUERIES --- */
@@ -493,10 +503,19 @@
                 </div>
                 <div class="footer-col scroll-hidden delay-300">
                     <h4>Contact Us</h4>
-                    <ul>
-                        <li>📞 +92 000 0000000</li>
-                        <li>✉️ info@bluewings.com</li>
-                        <li>📍  Kashmir Commercial Complex, Office 1-A, Plot 1032, AKM Fazal-ul-Haq Rd, Block E, Blue Area, <br>G-6/2 Blue Area, Islamabad, 44000</li>
+                    <ul class="contact-list">
+                        <li>
+                            <span>📞</span> 
+                            <span>+92 000 0000000</span>
+                        </li>
+                        <li>
+                            <span>✉️</span> 
+                            <span>info@bluewings.com</span>
+                        </li>
+                        <li>
+                            <span>📍</span> 
+                            <span>Kashmir Commercial Complex, Office 1-A, Plot 1032, AKM Fazal-ul-Haq Rd, Block E, Blue Area, G-6/2 Blue Area, Islamabad, 44000</span>
+                        </li>
                     </ul>
                 </div>
             </div>
