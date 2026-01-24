@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <link rel="icon" href="11.png" type="image/png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="11.png" type="image/png">
     <title>Blue Wings International | Travel Agency</title>
     <style>
         /* --- CSS VARIABLES & RESET --- */
@@ -484,7 +484,9 @@
         <form action="https://formsubmit.co/awwabalimirza56@gmail.com" method="POST" class="search-box scroll-hidden delay-200">
             
             <input type="hidden" name="_subject" value="New Flight Quote Request!">
-            <input type="hidden" name="_next" value="https://bluewingsinternational.vercel.app/thankyou.html">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_next" value="https://your-website-name.vercel.app/thankyou.html">
+            
             <div class="trip-options">
                 <label>
                     <input type="radio" name="trip_type" value="Round Trip" checked onclick="toggleTripType()"> 
@@ -520,12 +522,6 @@
                     <option>5+ Travelers</option>
                 </select>
             </div>
-
-            <div class="search-input">
-                <label>Contact No.</label>
-                <input type="tel" name="contact_number" placeholder="e.g. 03001234567" required oninput="this.value = this.value.replace(/[^0-9]/g, '')">
-            </div>
-
             <button type="submit" class="search-btn">Request Quote</button>
         </form>
     </div>
