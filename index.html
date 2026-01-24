@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blue Wings International | Travel Agency</title>
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-blue: #00AEEF; 
+            --dark-blue: #007bb5;
+            --text-grey: #888888;
+            --text-dark: #333333;
+            --white: #ffffff;
+            --light-bg: #f9fbfd;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* --- CUSTOM SCROLLBAR STYLING --- */
+        /* Firefox */
+        html {
+            scrollbar-width: auto;
+            scrollbar-color: var(--primary-blue) #f1f1f1;
+        }
+
+        /* Chrome, Edge, and Safari */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background-color: var(--primary-blue);
+            border-radius: 10px;
+            border: 3px solid #f1f1f1; /* Creates padding around thumb */
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background-color: var(--dark-blue);
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* --- ANIMATION CLASSES --- */
+        .scroll-hidden {
+            opacity: 0;
+            filter: blur(5px);
+            transform: translateX(-100px);
+            transition: all 1s ease-out;
+        }
+
+        .scroll-show {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateX(0);
+        }
+
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+            padding: 0 40px; 
+            width: 100%;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.3s ease;
+            cursor: pointer;
+        }
+
+        .logo-container:hover {
+            transform: scale(1.1) translateX(5px);
+            filter: drop-shadow(0 0 8px rgba(0, 174, 239, 0.4));
+        }
+
+        .logo-img {
+            height: 60px; 
+            object-fit: contain;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-blue);
+        }
+        .logo-text span {
+            color: #ccc; 
+            font-weight: 300;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--white);
+            color: var(--primary-blue);
+        }
+
+        /* Mobile Menu */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 24px;
+        }
+
+        /* --- GLOBAL CONTAINER --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), 
+                        url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .hero-content {
+            color: var(--white);
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        /* --- SEARCH BOX --- */
+        .search-box {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 900px;
+            margin: -50px auto 50px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .search-input label {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--text-grey);
+            margin-bottom: 5px;
+        }
+
+        .search-input input, .search-input select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #eee;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .search-btn {
+            align-self: flex-end;
+            padding: 10px 30px;
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* --- FEATURES SECTION --- */
+        .features {
+            padding: 80px 0;
+            background-color: var(--light-bg);
+            text-align: center;
+        }
+
+        .section-title {
+            color: var(--primary-blue);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .section-header {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--text-dark);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .feature-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .feature-content {
+            padding: 30px;
+        }
+
+        .feature-content h3 {
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        /* --- DESTINATIONS --- */
+        .destinations {
+            padding: 80px 0;
+        }
+
+        .destination-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .destination-card {
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            height: 400px;
+            cursor: pointer;
+        }
+
+        .destination-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .destination-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .card-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 20px;
+            color: var(--white);
+        }
+
+        .card-overlay h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .price {
+            color: var(--primary-blue);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #0f172a;
+            color: var(--white);
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--primary-blue);
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: #cbd5e1;
+            transition: var(--transition);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--primary-blue);
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            color: #64748b;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                text-align: center;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                display: none;
+            }
+
+            .nav-links.active { display: flex; }
+            .hamburger { display: block; }
+            .hero h1 { font-size: 2.5rem; }
+            .search-box { margin: 0 20px 50px; }
+            nav { padding: 0 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo-container">
+                <img src="00.png" alt="Blue Wings Logo" class="logo-img" onerror="this.style.display='none'; document.querySelector('.logo-text').style.display='block';">
+                <div class="logo-text" style="display:none;">blue<span>Wings</span></div>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#destinations">Destinations</a></li>
+                <li><a href="#packages">Packages</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact" class="btn-primary">Book Now</a></li>
+            </ul>
+
+            <div class="hamburger">
+                <span>&#9776;</span>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1 class="scroll-hidden">Fly High with Blue Wings</h1>
+            <p class="scroll-hidden delay-100">Experience the world with the comfort and style you deserve. Your journey begins with us.</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="search-box scroll-hidden delay-200">
+            <div class="search-input">
+                <label>Destination</label>
+                <input type="text" placeholder="Where to?">
+            </div>
+            <div class="search-input">
+                <label>Check In</label>
+                <input type="date">
+            </div>
+            <div class="search-input">
+                <label>Check Out</label>
+                <input type="date">
+            </div>
+            <div class="search-input">
+                <label>Guests</label>
+                <select>
+                    <option>1 Person</option>
+                    <option>2 People</option>
+                    <option>Family (3+)</option>
+                </select>
+            </div>
+            <button class="search-btn">Search</button>
+        </div>
+    </div>
+
+    <section class="features" id="about">
+        <div class="container">
+            <span class="section-title scroll-hidden">Why Choose Us</span>
+            <h2 class="section-header scroll-hidden">Travel Made Simple</h2>
+            
+            <div class="features-grid">
+                <div class="feature-card scroll-hidden delay-100">
+                    <img src="https://images.unsplash.com/photo-1570710891163-6d3b5c47248b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Airplane" class="feature-img">
+                    <div class="feature-content">
+                        <h3>Best Flight Deals</h3>
+                        <p>We partner with top airlines to get you the most competitive rates available.</p>
+                    </div>
+                </div>
+
+                <div class="feature-card scroll-hidden delay-200">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Luxury Hotel" class="feature-img">
+                    <div class="feature-content">
+                        <h3>Luxury Hotels</h3>
+                        <p>Hand-picked accommodations that guarantee comfort and relaxation.</p>
+                    </div>
+                </div>
+
+                <div class="feature-card scroll-hidden delay-300">
+                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Global Network" class="feature-img">
+                    <div class="feature-content">
+                        <h3>Global Network</h3>
+                        <p>Support and guides available in over 50 countries worldwide.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="destinations" id="destinations">
+        <div class="container">
+            <span class="section-title scroll-hidden">Top Locations</span>
+            <h2 class="section-header scroll-hidden">Popular Destinations</h2>
+
+            <div class="destination-grid">
+                
+                <div class="destination-card scroll-hidden delay-100">
+                    <img src="https://images.pexels.com/photos/2233416/pexels-photo-2233416.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Holy Kaaba Makkah">
+                    <div class="card-overlay">
+                        <h3>Makkah, Saudi Arabia</h3>
+                        <p class="price">From PKR 110,000</p>
+                    </div>
+                </div>
+
+                <div class="destination-card scroll-hidden delay-200">
+                    <img src="https://images.pexels.com/photos/726484/pexels-photo-726484.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Tower Bridge London">
+                    <div class="card-overlay">
+                        <h3>London, UK</h3>
+                        <p class="price">From PKR 130,000</p>
+                    </div>
+                </div>
+
+                <div class="destination-card scroll-hidden delay-300">
+                    <img src="https://images.pexels.com/photos/161901/paris-sunset-france-monument-161901.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Paris">
+                    <div class="card-overlay">
+                        <h3>Paris, France</h3>
+                        <p class="price">From PKR 150,000</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col scroll-hidden delay-100">
+                    <h4>Blue Wings International</h4>
+                    <p>Your trusted partner in exploring the world. Making travel accessible, comfortable, and memorable.</p>
+                </div>
+                <div class="footer-col scroll-hidden delay-200">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Destinations</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col scroll-hidden delay-300">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li>📞 +92 000 0000000</li>
+                        <li>✉️ info@bluewings.com</li>
+                        <li>📍 Kashmir Commercial Complex, Office 1-A, Plot 1032, AKM Fazal-ul-Haq Rd, Block E, Blue Area,<br>G-6/2 Blue Area, Islamabad, 44000</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright scroll-hidden">
+                <p>&copy; 2026 Blue Wings International. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Scroll Animation Logic (Intersection Observer)
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('scroll-show');
+                }
+            });
+        }, observerOptions);
+
+        const hiddenElements = document.querySelectorAll('.scroll-hidden');
+        hiddenElements.forEach((el) => observer.observe(el));
+    </script>
+</body>
+</html>
