@@ -4,87 +4,196 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="11.png" type="image/png">
-    <title>Thank You | Blue Wings International</title>
+    <title>Request Sent | Blue Wings International</title>
     <style>
+        /* --- BRAND VARIABLES --- */
         :root {
-            /* Updated color to match your main site */
             --primary-blue: #00AEEF; 
+            --dark-blue: #007bb5;
             --text-dark: #333333;
+            --text-grey: #666666;
             --white: #ffffff;
+            --shadow: 0 20px 40px rgba(0,0,0,0.1);
         }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
+
         body {
             height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
                         url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
             background-size: cover;
             background-position: center;
             text-align: center;
             padding: 20px;
+            overflow: hidden;
         }
+
+        /* --- CARD DESIGN --- */
         .card {
             background: var(--white);
-            padding: 50px 40px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            max-width: 500px;
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            max-width: 480px;
             width: 100%;
+            position: relative;
+            animation: slideUpFade 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            opacity: 0;
+            transform: translateY(30px);
         }
-        .icon {
-            /* Removed font-size, added specific dimensions for SVG */
-            color: var(--primary-blue);
-            margin-bottom: 20px;
+
+        /* --- ICON CONTAINER --- */
+        .icon-wrapper {
+            width: 100%;
+            height: 120px;
+            margin: 0 auto 20px;
+            position: relative;
             display: flex;
             justify-content: center;
+            align-items: center;
+            perspective: 1000px;
         }
-        /* NEW STYLE FOR THE SVG ICON */
-        .icon svg {
+
+        /* --- REAL PLANE IMAGE --- */
+        .plane-box {
+            width: 150px;
+            position: relative;
+            z-index: 2;
+            transform-style: preserve-3d;
+            /* Animation applied here */
+            animation: realisticFly 3s cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards;
+            animation-delay: 0.5s;
+        }
+
+        .plane-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            /* KEY FIX: Flips the image horizontally to face Right */
+            transform: scaleX(-1); 
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.2));
+        }
+
+        /* --- FLOOR SHADOW --- */
+        .plane-shadow {
+            content: '';
+            position: absolute;
             width: 80px;
-            height: 80px;
-            stroke-width: 1.5; /* Adjusts thickness of the lines */
+            height: 10px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 50%;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 0;
+            filter: blur(4px);
+            animation: shadowFade 3s cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards;
+            animation-delay: 0.5s;
         }
+
+        /* --- TYPOGRAPHY --- */
         h1 {
             color: var(--text-dark);
-            margin-bottom: 10px;
+            margin-bottom: 15px;
             font-size: 2rem;
+            font-weight: 700;
         }
+
         p {
-            color: #666;
-            margin-bottom: 30px;
+            color: var(--text-grey);
+            margin-bottom: 40px;
             line-height: 1.6;
+            font-size: 1.05rem;
         }
+
+        /* --- BUTTON STYLE --- */
         .btn {
             display: inline-block;
             background-color: var(--primary-blue);
             color: var(--white);
-            padding: 12px 30px;
+            padding: 12px 35px;
             border-radius: 50px;
             text-decoration: none;
             font-weight: 600;
+            font-size: 1rem;
             transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 174, 239, 0.3);
         }
+
         .btn:hover {
-            background-color: #007bb5;
+            background-color: var(--dark-blue);
             transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 174, 239, 0.4);
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes slideUpFade {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes realisticFly {
+            0% {
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+            15% {
+                /* Pull back Left (Anticipation) */
+                transform: translate3d(-15px, 10px, 0) scale(0.98);
+            }
+            35% {
+                /* Taxi Forward (Right) and Rotate Nose Up */
+                transform: translate3d(20px, -20px, 20px) rotateZ(-5deg);
+            }
+            100% {
+                /* Takeoff: Up, Right, and Away */
+                transform: translate3d(600px, -400px, 100px) rotateZ(-25deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes shadowFade {
+            0% {
+                opacity: 1;
+                transform: translateX(-50%) scale(1);
+            }
+            15% {
+                /* Shadow moves left with plane pullback */
+                opacity: 1;
+                transform: translateX(-70%) scale(0.98);
+            }
+            35% {
+                opacity: 0.5;
+                transform: translateX(-30%) scale(0.7);
+            }
+            100% {
+                opacity: 0;
+                /* Shadow stays behind and shrinks */
+                transform: translateX(-200px) translateY(100px) scale(0); 
+            }
         }
     </style>
 </head>
 <body>
 
     <div class="card">
-        <div class="icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" class="feather feather-send"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        <div class="icon-wrapper">
+            <div class="plane-box">
+                <img src="https://pngimg.com/d/plane_PNG5239.png" alt="Airplane" class="plane-img">
+            </div>
+            <div class="plane-shadow"></div>
         </div>
-        <h1>Request Received!</h1>
-        <p>Thank you for choosing Blue Wings International. We have received your flight request and our team will contact you shortly with the best quotes.</p>
+        
+        <h1>Request Sent!</h1>
+        <p>Thank you for choosing <strong>Blue Wings International</strong>. Our agents have received your details and are preparing the best quotes for you.</p>
+        
         <a href="index.html" class="btn">Back to Home</a>
     </div>
 
