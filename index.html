@@ -352,14 +352,21 @@
             
             .multi-city-row { flex-direction: column; gap: 10px; } /* Stack inputs on mobile */
             
+            /* FIX 1: Align Flight Title to Left on Mobile */
+            .multi-city-row h4 {
+                width: 100%;
+                text-align: left;
+            }
+
             .flight-group { width: 100%; }
             .plane-separator { transform: rotate(90deg); margin: 10px 0; }
             
-            /* Specific fix for multi-city plane on mobile: Reset margin & alignment */
+            /* FIX 2: Center Plane Vertically between inputs on Mobile */
             .multi-city-row .plane-separator {
                 margin: 10px 0; 
                 width: 100%; 
                 margin-bottom: 10px;
+                align-self: center; /* Forces vertical centering in flex column */
             }
 
             .bottom-row { grid-template-columns: 1fr; }
