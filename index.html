@@ -149,6 +149,7 @@
             color: var(--text-dark);
             border-bottom: 1px solid #eee;
             padding-bottom: 10px;
+            flex-wrap: wrap; 
         }
         .trip-options label { cursor: pointer; display: flex; align-items: center; gap: 5px; }
 
@@ -159,6 +160,27 @@
             gap: 20px;
             margin-bottom: 20px;
         }
+
+        /* New styles for Multi-City Layout */
+        .multi-city-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            align-items: flex-end;
+        }
+        
+        .multi-city-row h4 {
+            min-width: 80px;
+            color: var(--primary-blue);
+            margin-bottom: 10px; 
+            font-size: 1rem;
+        }
+
+        .hidden { display: none !important; }
 
         .flight-group {
             flex: 1;
@@ -318,6 +340,7 @@
                 padding: 20px; 
             }
             .flight-row { flex-direction: column; gap: 10px; }
+            .multi-city-row { flex-direction: column; gap: 10px; } /* Stack inputs on mobile */
             .flight-group { width: 100%; }
             .plane-separator { transform: rotate(90deg); margin: 10px 0; }
             .bottom-row { grid-template-columns: 1fr; }
@@ -368,38 +391,50 @@
             <div class="trip-options">
                 <label><input type="radio" name="trip_type" value="Round Trip" checked onclick="toggleTripType()"> Round Trip</label>
                 <label><input type="radio" name="trip_type" value="One Way" onclick="toggleTripType()"> One Way</label>
+                <label><input type="radio" name="trip_type" value="Multi-City" onclick="toggleTripType()"> Multiple Destinations</label>
             </div>
 
-            <div class="flight-row">
-                <div class="flight-group">
-                    <h3>From</h3>
-                    <div class="input-wrapper">
-                        <label>Origin City</label>
-                        <input type="text" name="origin_city" list="world-cities" placeholder="From where?" required>
+            <div id="standard-view">
+                <div class="flight-row">
+                    <div class="flight-group">
+                        <h3>From</h3>
+                        <div class="input-wrapper">
+                            <label>Origin City</label>
+                            <input type="text" name="origin_city" list="world-cities" placeholder="From where?">
+                        </div>
+                        <div class="input-wrapper">
+                            <label>Departure Date</label>
+                            <input type="date" name="check_in">
+                        </div>
                     </div>
-                    <div class="input-wrapper">
-                        <label>Departure Date</label>
-                        <input type="date" name="check_in" required>
-                    </div>
-                </div>
 
-                <div class="plane-separator">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="currentColor" style="color:var(--primary-blue);">
-                        <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
-                    </svg>
-                </div>
+                    <div class="plane-separator">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="currentColor" style="color:var(--primary-blue);">
+                            <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                        </svg>
+                    </div>
 
-                <div class="flight-group">
-                    <h3>To</h3>
-                    <div class="input-wrapper">
-                        <label>Destination City</label>
-                        <input type="text" name="destination_city" list="world-cities" placeholder="To where?" required>
-                    </div>
-                    <div class="input-wrapper">
-                        <label>Return Date</label>
-                        <input type="date" id="check-out-date" name="check_out" required>
+                    <div class="flight-group">
+                        <h3>To</h3>
+                        <div class="input-wrapper">
+                            <label>Destination City</label>
+                            <input type="text" name="destination_city" list="world-cities" placeholder="To where?">
+                        </div>
+                        <div class="input-wrapper">
+                            <label>Return Date</label>
+                            <input type="date" id="check-out-date" name="check_out" required>
+                        </div>
                     </div>
                 </div>
+            </div>
+
+            <div id="multi-city-view" class="hidden">
+                <div class="input-wrapper" style="max-width: 250px; margin-bottom: 20px;">
+                    <label>Number of Flights (Min 2)</label>
+                    <input type="number" id="num-destinations" min="2" max="6" placeholder="Min 2">
+                </div>
+                <div id="multi-city-container">
+                    </div>
             </div>
 
             <datalist id="world-cities"></datalist>
@@ -547,17 +582,133 @@
 
         function toggleTripType() {
             const tripType = document.querySelector('input[name="trip_type"]:checked').value;
-            const checkoutInput = document.getElementById('check-out-date');
+            const standardView = document.getElementById('standard-view');
+            const multiCityView = document.getElementById('multi-city-view');
             
-            if (tripType === 'One Way') {
-                checkoutInput.disabled = true;
-                checkoutInput.value = ''; 
-                checkoutInput.required = false; 
+            // Standard Inputs
+            const checkoutInput = document.getElementById('check-out-date');
+            const stdOrigin = document.querySelector('input[name="origin_city"]');
+            const stdDest = document.querySelector('input[name="destination_city"]');
+            const stdDate = document.querySelector('input[name="check_in"]');
+
+            if (tripType === 'Multi-City') {
+                standardView.classList.add('hidden');
+                multiCityView.classList.remove('hidden');
+                
+                // Disable standard inputs so they don't block form submission validation
+                stdOrigin.required = false;
+                stdDest.required = false;
+                stdDate.required = false;
+                checkoutInput.required = false;
+
             } else {
-                checkoutInput.disabled = false;
-                checkoutInput.required = true; 
+                standardView.classList.remove('hidden');
+                multiCityView.classList.add('hidden');
+                
+                // Re-enable standard requirements
+                stdOrigin.required = true;
+                stdDest.required = true;
+                stdDate.required = true;
+
+                if (tripType === 'One Way') {
+                    checkoutInput.disabled = true;
+                    checkoutInput.value = ''; 
+                    checkoutInput.required = false; 
+                } else {
+                    checkoutInput.disabled = false;
+                    checkoutInput.required = true; 
+                }
             }
         }
+
+        // Logic for Dynamic Multi-City Rows
+        const numDestinationsInput = document.getElementById('num-destinations');
+        const multiCityContainer = document.getElementById('multi-city-container');
+
+        numDestinationsInput.addEventListener('input', function() {
+            const count = parseInt(this.value);
+            multiCityContainer.innerHTML = ''; // Clear previous fields
+
+            // CHANGED: Logic now checks if count is >= 2
+            if (count >= 2 && count <= 10) { 
+                for (let i = 1; i <= count; i++) {
+                    const rowHtml = `
+                        <div class="multi-city-row">
+                            <h4>Flight ${i}</h4>
+                            <div class="input-wrapper">
+                                <label>Origin</label>
+                                <input type="text" name="segment_${i}_origin" list="world-cities" placeholder="From" required>
+                            </div>
+                            <div class="input-wrapper">
+                                <label>Destination</label>
+                                <input type="text" name="segment_${i}_dest" list="world-cities" placeholder="To" required>
+                            </div>
+                            <div class="input-wrapper">
+                                <label>Date</label>
+                                <input type="date" name="segment_${i}_date" required>
+                            </div>
+                        </div>
+                    `;
+                    multiCityContainer.insertAdjacentHTML('beforeend', rowHtml);
+                }
+            }
+        });
+
+        // Event Listener for Chain Reaction (Flight 1 Dest -> Flight 2 Origin)
+        multiCityContainer.addEventListener('input', function(e) {
+            // Check if the user is typing in a destination field (name ends with _dest)
+            if (e.target.name && e.target.name.includes('_dest')) {
+                const currentVal = e.target.value;
+                const currentName = e.target.name; // e.g., segment_1_dest
+                
+                // Parse the current segment number
+                const parts = currentName.split('_'); // ['segment', '1', 'dest']
+                const currentIndex = parseInt(parts[1]);
+                
+                // Calculate next segment number
+                const nextIndex = currentIndex + 1;
+
+                // Attempt to find the next row's origin input
+                const nextOriginInput = document.querySelector(`input[name="segment_${nextIndex}_origin"]`);
+
+                // If it exists, update it automatically
+                if (nextOriginInput) {
+                    nextOriginInput.value = currentVal;
+                }
+            }
+
+            // Also check for Same City validation in Multi-City rows
+            const row = e.target.closest('.multi-city-row');
+            if (row) {
+                const origin = row.querySelector('input[name*="_origin"]');
+                const dest = row.querySelector('input[name*="_dest"]');
+                if (origin && dest) {
+                    validateSameCity(origin, dest);
+                }
+            }
+        });
+
+        // NEW HELPER FUNCTION: Prevent Same City
+        function validateSameCity(originInput, destInput) {
+            const oVal = originInput.value.trim().toLowerCase();
+            const dVal = destInput.value.trim().toLowerCase();
+
+            if (oVal && dVal && oVal === dVal) {
+                destInput.setCustomValidity("Origin and Destination cannot be the same.");
+            } else {
+                destInput.setCustomValidity("");
+            }
+        }
+
+        // Apply validation to Standard View Inputs
+        const stdOriginInput = document.querySelector('input[name="origin_city"]');
+        const stdDestInput = document.querySelector('input[name="destination_city"]');
+
+        stdOriginInput.addEventListener('input', () => validateSameCity(stdOriginInput, stdDestInput));
+        stdDestInput.addEventListener('input', () => validateSameCity(stdOriginInput, stdDestInput));
+        stdOriginInput.addEventListener('change', () => validateSameCity(stdOriginInput, stdDestInput));
+        stdDestInput.addEventListener('change', () => validateSameCity(stdOriginInput, stdDestInput));
+
 
         const contactInput = document.getElementById('contact_number');
         contactInput.addEventListener('input', function() {
