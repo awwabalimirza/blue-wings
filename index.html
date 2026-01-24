@@ -24,13 +24,11 @@
         }
 
         /* --- CUSTOM SCROLLBAR STYLING --- */
-        /* Firefox */
         html {
             scrollbar-width: auto;
             scrollbar-color: var(--primary-blue) #f1f1f1;
         }
 
-        /* Chrome, Edge, and Safari */
         ::-webkit-scrollbar {
             width: 12px;
         }
@@ -42,7 +40,7 @@
         ::-webkit-scrollbar-thumb {
             background-color: var(--primary-blue);
             border-radius: 10px;
-            border: 3px solid #f1f1f1; /* Creates padding around thumb */
+            border: 3px solid #f1f1f1; 
         }
 
         ::-webkit-scrollbar-thumb:hover {
@@ -398,6 +396,7 @@
             color: #64748b;
         }
 
+        /* --- MEDIA QUERIES --- */
         @media (max-width: 768px) {
             .nav-links {
                 position: absolute;
@@ -414,7 +413,15 @@
 
             .nav-links.active { display: flex; }
             .hamburger { display: block; }
+            
             .hero h1 { font-size: 2.5rem; }
+            
+            /* ADJUSTED BACKGROUND POSITION FOR MOBILE */
+            /* Shifts image to 80% right to show the airplane wing */
+            .hero {
+                background-position: 80% center; 
+            }
+
             .search-box { margin: 0 20px 50px; }
             nav { padding: 0 20px; }
         }
@@ -565,7 +572,7 @@
                     <ul>
                         <li>📞 +92 000 0000000</li>
                         <li>✉️ info@bluewings.com</li>
-                        <li>📍 Kashmir Commercial Complex, Office 1-A, Plot 1032, AKM Fazal-ul-Haq Rd, Block E, Blue Area,<br>G-6/2 Blue Area, Islamabad, 44000</li>
+                        <li>📍 Kashmir Commercial Complex, Office 1-A, Plot 1032, AKM Fazal-ul-Haq Rd, Block E, Blue Area, G 6/2 Blue Area, Islamabad, 44000</li>
                     </ul>
                 </div>
             </div>
