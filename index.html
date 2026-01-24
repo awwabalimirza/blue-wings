@@ -24,12 +24,16 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
-        /* --- CUSTOM SCROLLBAR STYLING --- */
+        /* --- SCROLL OFFSET FIX (Prevents header from covering content) --- */
         html {
-            scrollbar-width: auto;
-            scrollbar-color: var(--primary-blue) #f1f1f1;
+            scroll-behavior: smooth;
+        }
+        
+        section, footer, #booking {
+            scroll-margin-top: 100px;
         }
 
+        /* --- CUSTOM SCROLLBAR STYLING --- */
         ::-webkit-scrollbar {
             width: 12px;
         }
@@ -462,9 +466,9 @@
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#destinations">Destinations</a></li>
-                <li><a href="#packages">Packages</a></li>
+                <li><a href="#home">Packages</a></li>
                 <li><a href="#about">About Us</a></li>
-                <li><a href="#contact" class="btn-primary">Book Now</a></li>
+                <li><a href="#booking" class="btn-primary">Book Now</a></li>
             </ul>
 
             <div class="hamburger">
@@ -480,7 +484,7 @@
         </div>
     </section>
 
-    <div class="container">
+    <div class="container" id="booking">
         <form action="https://formsubmit.co/awwabalimirza56@gmail.com" method="POST" class="search-box scroll-hidden delay-200">
             
             <input type="hidden" name="_subject" value="New Flight Quote Request!">
@@ -528,7 +532,7 @@
                 <input type="tel" name="contact_number" id="contact_number" placeholder="0300... or +923..." required>
             </div>
 
-            <button type="submit" class="search-btn">Request Quote</button>
+            <button type="submit" class="search-btn">Request Flight</button>
         </form>
     </div>
 
@@ -610,10 +614,10 @@
                 <div class="footer-col scroll-hidden delay-200">
                     <h4>Quick Links</h4>
                     <ul>
-                        <li><a href="#">Home</a></li>
-                        <li><a href="#">About Us</a></li>
-                        <li><a href="#">Destinations</a></li>
-                        <li><a href="#">Contact</a></li>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#destinations">Destinations</a></li>
+                        <li><a href="#contact">Contact</a></li>
                     </ul>
                 </div>
                 <div class="footer-col scroll-hidden delay-300">
