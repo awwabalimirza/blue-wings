@@ -637,15 +637,15 @@
                             <h4>Flight ${i}</h4>
                             <div class="input-wrapper">
                                 <label>Origin</label>
-                                <input type="text" name="segment_${i}_origin" list="world-cities" placeholder="From" required>
+                                <input type="text" name="Flight_${i}_Origin" list="world-cities" placeholder="From" required>
                             </div>
                             <div class="input-wrapper">
                                 <label>Destination</label>
-                                <input type="text" name="segment_${i}_dest" list="world-cities" placeholder="To" required>
+                                <input type="text" name="Flight_${i}_Destination" list="world-cities" placeholder="To" required>
                             </div>
                             <div class="input-wrapper">
                                 <label>Date</label>
-                                <input type="date" name="segment_${i}_date" required>
+                                <input type="date" name="Flight_${i}_Date" required>
                             </div>
                         </div>
                     `;
@@ -656,20 +656,20 @@
 
         // Event Listener for Chain Reaction (Flight 1 Dest -> Flight 2 Origin)
         multiCityContainer.addEventListener('input', function(e) {
-            // Check if the user is typing in a destination field (name ends with _dest)
-            if (e.target.name && e.target.name.includes('_dest')) {
+            // Check if the user is typing in a destination field (name ends with _Destination)
+            if (e.target.name && e.target.name.includes('_Destination')) {
                 const currentVal = e.target.value;
-                const currentName = e.target.name; // e.g., segment_1_dest
+                const currentName = e.target.name; // e.g., Flight_1_Destination
                 
                 // Parse the current segment number
-                const parts = currentName.split('_'); // ['segment', '1', 'dest']
+                const parts = currentName.split('_'); // ['Flight', '1', 'Destination']
                 const currentIndex = parseInt(parts[1]);
                 
                 // Calculate next segment number
                 const nextIndex = currentIndex + 1;
 
-                // Attempt to find the next row's origin input
-                const nextOriginInput = document.querySelector(`input[name="segment_${nextIndex}_origin"]`);
+                // Attempt to find the next row's origin input using correct Name format
+                const nextOriginInput = document.querySelector(`input[name="Flight_${nextIndex}_Origin"]`);
 
                 // If it exists, update it automatically
                 if (nextOriginInput) {
@@ -680,8 +680,8 @@
             // Also check for Same City validation in Multi-City rows
             const row = e.target.closest('.multi-city-row');
             if (row) {
-                const origin = row.querySelector('input[name*="_origin"]');
-                const dest = row.querySelector('input[name*="_dest"]');
+                const origin = row.querySelector('input[name*="_Origin"]');
+                const dest = row.querySelector('input[name*="_Destination"]');
                 if (origin && dest) {
                     validateSameCity(origin, dest);
                 }
