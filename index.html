@@ -4,16 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
+    <link rel="icon" href="11.png" type="image/png">
+    
+    <link rel="apple-touch-icon" href="11.png">
+
+    <link rel="icon" sizes="192x192" href="11.png">
+    <link rel="icon" sizes="512x512" href="11.png">
+
     <meta name="application-name" content="BlueWings">
     <meta name="apple-mobile-web-app-title" content="BlueWings">
     <meta property="og:site_name" content="BlueWings International">
     <meta property="og:title" content="BlueWings International">
-
-    <link rel="icon" href="11.png" type="image/png">
-    
-    <title>BlueWings International</title>
+    <meta property="og:image" content="11.png"> <title>BlueWings International</title>
 
     <style>
+        /* ... (Keep your existing CSS exactly as it was) ... */
         /* --- CSS VARIABLES & RESET --- */
         :root {
             --primary-blue: #00AEEF; 
@@ -88,21 +93,8 @@
 
         .logo-container { display: flex; align-items: center; gap: 10px; cursor: pointer; transition: var(--transition); }
         .logo-container:hover { transform: scale(1.05); }
-        
-        /* FIX 2: CSS to handle Logo visibility better */
-        .logo-img { 
-            height: 60px; 
-            object-fit: contain; 
-            display: block; 
-        }
-        
-        /* By default text is hidden, JS will toggle this if image fails */
-        .logo-text { 
-            font-size: 24px; 
-            font-weight: bold; 
-            color: var(--primary-blue); 
-            display: none; 
-        }
+        .logo-img { height: 60px; object-fit: contain; display: block; }
+        .logo-text { font-size: 24px; font-weight: bold; color: var(--primary-blue); display: none; }
         .logo-text span { color: #ccc; font-weight: 300; }
 
         .nav-links { display: flex; gap: 30px; }
