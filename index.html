@@ -257,7 +257,12 @@
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 20px;
-            align-items: end; /* Aligns button with inputs */
+            /* REMOVED align-items: end; to fix button alignment */
+        }
+
+        /* Ensures the label spacer has height to push button down */
+        .bottom-row .input-wrapper label {
+             min-height: 19px; /* Approximate height of text label */
         }
 
         .search-btn {
@@ -270,6 +275,9 @@
             align-items: center;
             justify-content: center;
             transition: var(--transition);
+            /* Ensure height matches inputs */
+            height: 48px; 
+            margin-top: 0; /* Remove top margin if any */
         }
         .search-btn:hover { background: var(--dark-blue); }
 
