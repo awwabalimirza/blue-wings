@@ -307,6 +307,39 @@
         .feature-content { padding: 30px; }
         .feature-content h3 { margin-bottom: 15px; font-size: 1.4rem; }
 
+        /* NEW CSS FOR UMRAH PACKAGES */
+        .umrah-price {
+            color: var(--primary-blue);
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin: 10px 0;
+            display: block;
+        }
+        .umrah-details {
+            font-size: 0.9rem;
+            color: var(--text-grey);
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        .package-btn {
+            display: inline-block;
+            width: 100%;
+            padding: 10px;
+            text-align: center;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+            background: transparent;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            margin-top: auto; /* Pushes button to bottom */
+        }
+        .package-btn:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
         .destinations { padding: 80px 0; }
         .destination-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
         .destination-card { border-radius: 15px; overflow: hidden; position: relative; height: 400px; cursor: pointer; }
@@ -423,8 +456,8 @@
             <ul class="nav-links">
                 <li><a href="#home" onclick="closeMenu()">Home</a></li>
                 <li><a href="#destinations" onclick="closeMenu()">Destinations</a></li>
-                <li><a href="#home" onclick="closeMenu()">Packages</a></li>
-                <li><a href="#contact" onclick="closeMenu()">About Us</a></li>
+                <li><a href="#umrah-packages" onclick="closeMenu()">Umrah Packages</a></li>
+                <li><a href="#about" onclick="closeMenu()">About Us</a></li>
                 <li><a href="#booking" class="btn-primary" onclick="closeMenu()">Book Now</a></li>
             </ul>
 
@@ -581,6 +614,172 @@
         </div>
     </section>
 
+    <section class="features" id="umrah-packages" style="background-color: #fff;">
+        <div class="container">
+            <span class="section-title scroll-hidden">Spiritual Journeys</span>
+            <h2 class="section-header scroll-hidden">Exclusive Umrah Packages</h2>
+            
+            <div class="features-grid">
+                <div class="feature-card scroll-hidden delay-100">
+                    <img src="000.jpg" alt="Kaaba Crowd" class="feature-img">
+                    <div class="feature-content">
+                        <h3>7 Days Economy</h3>
+                        <div class="umrah-details">
+                            <p>🌙 4 Nights Makkah</p>
+                            <p>🌙 3 Nights Madinah</p>
+                            <p>✈️ Indirect Flights</p>
+                        </div>
+                        <span class="umrah-price">PKR 145,000</span>
+                    </div>
+                </div>
+
+                <div class="feature-card scroll-hidden delay-100">
+                    <img src="525.jpg" alt="Masjid Nabawi" class="feature-img">
+                    <div class="feature-content">
+                        <h3>10 Days Saver</h3>
+                        <div class="umrah-details">
+                            <p>🌙 5 Nights Makkah</p>
+                            <p>🌙 5 Nights Madinah</p>
+                            <p>🏨 3-Star Hotels</p>
+                        </div>
+                        <span class="umrah-price">PKR 165,000</span>
+                    </div>
+                </div>
+
+                <div class="feature-card scroll-hidden delay-100">
+                    <img src="012.jpg" alt="Haram Courtyard" class="feature-img">
+                    <div class="feature-content">
+                        <h3>15 Days Standard</h3>
+                        <div class="umrah-details">
+                            <p>🌙 8 Nights Makkah</p>
+                            <p>🌙 7 Nights Madinah</p>
+                            <p>🚌 Shared Transport</p>
+                        </div>
+                        <span class="umrah-price">PKR 185,000</span>
+                    </div>
+                </div>
+
+                <div class="feature-card scroll-hidden delay-100">
+                    <img src="https://images.unsplash.com/photo-1564769662533-4f00a87b4056?auto=format&fit=crop&w=800&q=80" alt="Makkah Skyline" class="feature-img">
+                    <div class="feature-content">
+                        <h3>21 Days Long Stay</h3>
+                        <div class="umrah-details">
+                            <p>🌙 11 Nights Makkah</p>
+                            <p>🌙 10 Nights Madinah</p>
+                            <p>🥣 Breakfast Included</p>
+                        </div>
+                        <span class="umrah-price">PKR 210,000</span>
+                    </div>
+                </div>
+
+                <div class="feature-card scroll-hidden delay-100">
+                    <img src="91.jpg" alt="Luxury Hotel View" class="feature-img">
+                    <div class="feature-content">
+                        <h3>7 Days 5-Star VIP</h3>
+                        <div class="umrah-details">
+                            <p>🌙 Clock Tower Hotel</p>
+                            <p>🌙 Pullman Madinah</p>
+                            <p>🚗 Private Transport</p>
+                        </div>
+                        <span class="umrah-price">PKR 280,000</span>
+                    </div>
+                </div>
+
+                <div class="feature-card scroll-hidden delay-100">
+                    <img src="18.jpg" alt="Pilgrims Group" class="feature-img">
+                    <div class="feature-content">
+                        <h3>10 Days Group</h3>
+                        <div class="umrah-details">
+                            <p>🌙 Guided Tours</p>
+                            <p>🌙 Ziarat Included</p>
+                            <p>👥 Group Leader</p>
+                        </div>
+                        <span class="umrah-price">PKR 160,000</span>
+                    </div>
+                </div>
+
+                <div class="feature-card scroll-hidden delay-100">
+                    <img src="20.jpg" alt="Kaaba View" class="feature-img">
+                    <div class="feature-content">
+                        <h3>15 Days Executive</h3>
+                        <div class="umrah-details">
+                            <p>🌙 Close to Haram</p>
+                            <p>🌙 4-Star Hotels</p>
+                            <p>✈️ Direct Flights</p>
+                        </div>
+                        <span class="umrah-price">PKR 225,000</span>
+                    </div>
+                </div>
+
+                <div class="feature-card scroll-hidden delay-100">
+                    <img src="https://images.unsplash.com/photo-1551041777-ed277b8dd348?auto=format&fit=crop&w=800&q=80" alt="Ramadan Lantern" class="feature-img">
+                    <div class="feature-content">
+                        <h3>Ramadan First 10</h3>
+                        <div class="umrah-details">
+                            <p>🌙 10 Days of Mercy</p>
+                            <p>🌙 Full Board Meals</p>
+                            <p>🚌 Shuttle Service</p>
+                        </div>
+                        <span class="umrah-price">PKR 250,000</span>
+                    </div>
+                </div>
+
+                <div class="feature-card scroll-hidden delay-100">
+                    <img src="52.jpg" alt="Night Prayer" class="feature-img">
+                    <div class="feature-content">
+                        <h3>Ramadan Last 10</h3>
+                        <div class="umrah-details">
+                            <p>🌙 Laylatul Qadr</p>
+                            <p>🌙 Eid in Makkah</p>
+                            <p>🏨 Premium Hotels</p>
+                        </div>
+                        <span class="umrah-price">PKR 350,000</span>
+                    </div>
+                </div>
+
+                <div class="feature-card scroll-hidden delay-100">
+                    <img src="77.jpg" alt="Peaceful Mosque" class="feature-img">
+                    <div class="feature-content">
+                        <h3>Family Package</h3>
+                        <div class="umrah-details">
+                            <p>🌙 Quad Sharing</p>
+                            <p>🌙 Kid Friendly</p>
+                            <p>🚗 Private SUV</p>
+                        </div>
+                        <span class="umrah-price">PKR 140,000</span>
+                    </div>
+                </div>
+
+                <div class="feature-card scroll-hidden delay-100">
+                    <img src="993.jpg" alt="Sunset Madinah" class="feature-img">
+                    <div class="feature-content">
+                        <h3>Couple Package</h3>
+                        <div class="umrah-details">
+                            <p>🌙 Double Room</p>
+                            <p>🌙 5-Star Service</p>
+                            <p>✈️ Business Class</p>
+                        </div>
+                        <span class="umrah-price">PKR 400,000</span>
+                    </div>
+                </div>
+
+                <div class="feature-card scroll-hidden delay-100">
+                    <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80" alt="Airplane View" class="feature-img">
+                    <div class="feature-content">
+                        <h3>Short & Sweet</h3>
+                        <div class="umrah-details">
+                            <p>🌙 5 Days Express</p>
+                            <p>🌙 Weekend Umrah</p>
+                            <p>✈️ Quick Transit</p>
+                        </div>
+                        <span class="umrah-price">PKR 125,000</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
     <footer id="contact">
         <div class="container">
             <div class="footer-grid">
@@ -593,8 +792,8 @@
                     <ul>
                         <li><a href="#home">Home</a></li>
                         <li><a href="#destinations">Destinations</a></li>
-                        <li><a href="#home">Packages</a></li>
-                        <li><a href="#contact">About Us</a></li>
+                        <li><a href="#umrah-packages">Umrah Packages</a></li>
+                        <li><a href="#about">About Us</a></li>
                         <li><a href="#booking">Book Now</a></li>
                     </ul>
                 </div>
