@@ -138,23 +138,84 @@
             color: var(--primary-blue);
         }
 
-        /* --- HERO SECTION --- */
+        /* --- HERO SECTION UPDATED --- */
         .hero {
             height: 100vh;
-            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), 
-                        url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            /* UPDATED BACKGROUND STACK:
+               1. Bottom Blend Gradient: Fades from Transparent to exactly #fdfcf5 (warm-bg)
+               2. Dark Overlay: Keeps text readable
+               3. Image: The plane wing
+            */
+            background: 
+                linear-gradient(to bottom, rgba(253, 252, 245, 0) 80%, rgba(253, 252, 245, 1) 100%),
+                linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), 
+                url('001.jpg');
+            
             background-size: cover;
             background-position: center;
             display: flex;
             align-items: center;
             text-align: center;
             margin-top: 80px;
+            opacity: 100%;
         }
         .hero-content { color: var(--white); max-width: 800px; margin: 0 auto; padding: 20px; }
         .hero h1 { font-size: 3.5rem; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
         .hero p { font-size: 1.2rem; margin-bottom: 30px; opacity: 0.9; }
 
-        /* --- SEARCH BOX LAYOUT --- */
+        /* --- NEW HERO BUTTON STYLES --- */
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn-hero {
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        /* Primary Glow (Blue) */
+        .glow-primary {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border: 2px solid var(--primary-blue);
+            box-shadow: 0 4px 15px rgba(0, 174, 239, 0.4);
+        }
+
+        .glow-primary:hover {
+            transform: translateY(-5px);
+            background-color: var(--dark-blue);
+            border-color: var(--dark-blue);
+            box-shadow: 0 0 25px var(--primary-blue), 0 0 50px rgba(0, 174, 239, 0.6);
+        }
+
+        /* Secondary Glow (White/Transparent) */
+        .glow-secondary {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .glow-secondary:hover {
+            transform: translateY(-5px);
+            background-color: var(--white);
+            color: var(--primary-blue);
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.8), 0 0 50px rgba(255, 255, 255, 0.4);
+        }
+
+
+        /* --- SEARCH BOX LAYOUT UPDATED --- */
         .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 
         .search-box {
@@ -163,7 +224,10 @@
             border-radius: 15px;
             box-shadow: 0 15px 40px rgba(0,0,0,0.1);
             max-width: 1000px;
-            margin: -80px auto 50px; /* DESKTOP OVERLAP */
+            
+            /* UPDATED: Changed negative margin to positive to stop overlap */
+            margin: 50px auto; 
+            
             position: relative;
             z-index: 10;
         }
@@ -500,7 +564,8 @@
             
             /* --- FORM MOBILE ADJUSTMENTS --- */
             .search-box { 
-                margin: -60px 20px 50px; 
+                /* UPDATED: Mobile Margin Adjustment to avoid overlap */
+                margin: 20px 20px 50px; 
                 padding: 20px; 
             }
             .flight-row { flex-direction: column; gap: 10px; }
@@ -569,6 +634,11 @@
         <div class="container hero-content">
             <h1 class="scroll-hidden">Fly High with Blue Wings</h1>
             <p class="scroll-hidden delay-100">Experience the world with the comfort and style you deserve.</p>
+            
+            <div class="hero-btns scroll-hidden delay-200">
+                <a href="#booking" class="btn-hero glow-primary">Book a Flight</a>
+                <a href="#umrah-packages" class="btn-hero glow-secondary">View Packages</a>
+            </div>
         </div>
     </section>
 
