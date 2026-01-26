@@ -50,46 +50,22 @@
         ::-webkit-scrollbar-thumb { background-color: var(--primary-blue); border-radius: 10px; border: 3px solid #f1f1f1; }
         ::-webkit-scrollbar-thumb:hover { background-color: var(--dark-blue); }
 
-        /* --- GLOBAL BACKGROUND BLEND SETUP --- */
+        /* --- BODY BACKGROUND (MAP ONLY) --- */
         body {
             background-color: var(--warm-bg);
             
-            /* LAYER 1: The World Map (Base Layer) */
-            background-image: linear-gradient(rgba(253, 252, 245, 0.8), rgba(253, 252, 245, 0.8)), 
+            /* World Map Background */
+            background-image: linear-gradient(rgba(253, 252, 245, 0.94), rgba(253, 252, 245, 0.94)), 
                               url('https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg');
             
             background-repeat: no-repeat;
             background-position: center;
             background-size: cover;
-            background-attachment: fixed; /* Keeps map fixed during scroll */
+            background-attachment: fixed; 
             
             color: var(--text-dark);
             line-height: 1.6;
             overflow-x: hidden;
-            position: relative;
-        }
-
-        /* LAYER 2: The Hero Image (Overlay Blend) */
-        body::before {
-            content: "";
-            position: fixed; /* Fixed position makes it background for the whole site */
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            
-            /* The Plane Image */
-            background-image: url('https://images8.alphacoders.com/867/thumb-1920-867395.jpg');
-            background-size: cover;
-            background-position: center;
-            
-            /* OPACITY CONTROL: 
-               0.25 makes it a texture/watermark that blends with the map.
-               Increase to 0.4 for more plane visibility, decrease to 0.1 for subtle texture. */
-            opacity: 0.3,; 
-            
-            z-index: -1; /* Ensures it stays behind all content */
-            pointer-events: none;
         }
 
         a { text-decoration: none; color: inherit; }
@@ -110,14 +86,27 @@
             100% { transform: translateX(8px) translateY(-2px); }
         }
 
-        /* --- HEADER & NAVIGATION --- */
+        /* --- HEADER & NAVIGATION (STYLED WITH CURVES & SHADOW) --- */
         header {
-            background: var(--white);
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            /* Glassmorphism Effect */
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            
+            /* Enhanced Shadows & Borders */
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08); 
+            border-top: 4px solid var(--primary-blue); /* Brand Accent */
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            
+            /* Curves */
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            
             position: fixed;
             width: 100%;
             top: 0;
             z-index: 1000;
+            transition: var(--transition);
         }
 
         nav {
@@ -135,20 +124,49 @@
         .logo-text { font-size: 24px; font-weight: bold; color: var(--primary-blue); display: none; }
         .logo-text span { color: #ccc; font-weight: 300; }
 
-        .nav-links { display: flex; gap: 30px; }
-        .nav-links a { color: var(--text-dark); font-weight: 500; transition: var(--transition); }
-        .nav-links a:hover { color: var(--primary-blue); }
+        .nav-links { display: flex; gap: 30px; align-items: center; }
+        
+        /* Styled Nav Links */
+        .nav-links a:not(.btn-primary) { 
+            color: var(--text-dark); 
+            font-weight: 600; 
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+            font-size: 0.95rem;
+        }
+
+        /* Animated Blue Underline */
+        .nav-links a:not(.btn-primary)::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary-blue);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:not(.btn-primary):hover { color: var(--primary-blue); }
+        .nav-links a:not(.btn-primary):hover::after { width: 100%; }
 
         .btn-primary {
             background-color: var(--primary-blue);
             color: var(--white);
-            padding: 10px 25px;
+            padding: 10px 28px;
             border-radius: 50px;
             font-weight: 600;
             transition: var(--transition);
             border: 2px solid var(--primary-blue);
+            box-shadow: 0 4px 10px rgba(0, 174, 239, 0.3); /* Subtle Blue Glow */
         }
-        .btn-primary:hover { background-color: var(--white); color: var(--primary-blue); }
+        .btn-primary:hover { 
+            background-color: var(--white); 
+            color: var(--primary-blue); 
+            box-shadow: 0 6px 15px rgba(0, 174, 239, 0.4);
+            transform: translateY(-2px);
+        }
 
         /* HAMBURGER STYLES */
         .hamburger { 
@@ -163,19 +181,35 @@
             color: var(--primary-blue);
         }
 
-        /* --- HERO SECTION UPDATED --- */
+        /* --- HERO SECTION (ALMOST FULL HEIGHT) --- */
         .hero {
-            height: 100vh;
-            /* No specific image here anymore, relying on Body Blend */
-            background: linear-gradient(rgba(0, 0, 0, 0.4), transparent); /* Subtle gradient for text readability */
+            /* UPDATED: Increased height to 95vh to almost fit the screen */
+            height: 95vh;
+            margin-top: 0; 
+            padding-top: 100px; 
+            
+            /* Background: Dark Overlay + Image */
+            background: 
+                linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), 
+                url('1456.jpg');
+            
+            background-size: cover;
+            background-position: center;
             display: flex;
             align-items: center;
             text-align: center;
-            margin-top: 80px;
+            position: relative;
+
+            /* Rounded Bottom Corners */
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+            /* Ensures child elements don't overflow the rounded corners */
+            overflow: hidden; 
         }
+        
         .hero-content { color: var(--white); max-width: 800px; margin: 0 auto; padding: 20px; }
         .hero h1 { font-size: 3.5rem; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
-        .hero p { font-size: 1.2rem; margin-bottom: 30px; opacity: 0.9; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); }
+        .hero p { font-size: 1.2rem; margin-bottom: 30px; opacity: 0.9; }
 
         /* --- NEW HERO BUTTON STYLES --- */
         .hero-btns {
@@ -229,7 +263,7 @@
         }
 
 
-        /* --- SEARCH BOX LAYOUT UPDATED --- */
+        /* --- SEARCH BOX (OVERLAPPING LAYOUT) --- */
         .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 
         .search-box {
@@ -239,11 +273,11 @@
             box-shadow: 0 15px 40px rgba(0,0,0,0.1);
             max-width: 1000px;
             
-            /* UPDATED: Changed negative margin to positive to stop overlap */
-            margin: 50px auto; 
+            /* OVERLAP LOGIC: Negative margin pulls it up over the hero */
+            margin: -60px auto 50px; 
             
             position: relative;
-            z-index: 10;
+            z-index: 10; /* Ensures it sits ON TOP of the hero image */
         }
 
         .trip-options {
@@ -557,7 +591,7 @@
                 text-align: center; 
                 box-shadow: 0 5px 10px rgba(0,0,0,0.1); 
                 
-                display: flex;
+                display: flex; 
                 max-height: 0;
                 opacity: 0;
                 overflow: hidden;
@@ -574,16 +608,12 @@
             }
 
             .hero h1 { font-size: 2.5rem; }
-            
-            /* TARGET THE PSEUDO ELEMENT ON MOBILE */
-            body::before { 
-                background-position: 75% center; 
-            }
+            .hero { background-position: 75% center; }
             
             /* --- FORM MOBILE ADJUSTMENTS --- */
             .search-box { 
-                /* UPDATED: Mobile Margin Adjustment to avoid overlap */
-                margin: 20px 20px 50px; 
+                /* UPDATED: Reduce overlap on mobile to avoid layout breaking */
+                margin: -50px 20px 50px; 
                 padding: 20px; 
             }
             .flight-row { flex-direction: column; gap: 10px; }
@@ -640,7 +670,7 @@
                 <li><a href="#home" onclick="closeMenu()">Home</a></li>
                 <li><a href="#destinations" onclick="closeMenu()">Destinations</a></li>
                 <li><a href="#umrah-packages" onclick="closeMenu()">Umrah Packages</a></li>
-                <li><a href="#about" onclick="closeMenu()">About Us</a></li>
+                <li><a href="#contact" onclick="closeMenu()">About Us</a></li>
                 <li><a href="#booking" class="btn-primary" onclick="closeMenu()">Book Now</a></li>
             </ul>
 
