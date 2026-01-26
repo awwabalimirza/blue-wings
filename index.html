@@ -11,6 +11,8 @@
     <link rel="icon" sizes="192x192" href="11.png">
     <link rel="icon" sizes="512x512" href="11.png">
 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <meta name="application-name" content="BlueWings">
     <meta name="apple-mobile-web-app-title" content="BlueWings">
     <meta property="og:site_name" content="BlueWings International">
@@ -50,6 +52,16 @@
 
         body {
             background-color: var(--warm-bg);
+            
+            /* GLOBAL MAP BACKGROUND */
+            background-image: linear-gradient(rgba(253, 252, 245, 0.94), rgba(253, 252, 245, 0.94)), 
+                              url('https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg');
+            
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            background-attachment: fixed; 
+            
             color: var(--text-dark);
             line-height: 1.6;
             overflow-x: hidden;
@@ -65,6 +77,7 @@
         .delay-100 { transition-delay: 100ms; }
         .delay-200 { transition-delay: 200ms; }
         .delay-300 { transition-delay: 300ms; }
+        .delay-400 { transition-delay: 400ms; }
 
         /* --- PLANE ANIMATION KEYFRAMES --- */
         @keyframes fly-motion {
@@ -294,18 +307,32 @@
         /* --- FEATURES & DESTINATIONS --- */
         .features { 
             padding: 80px 0; 
-            background-color: var(--warm-section); 
+            background-color: transparent; /* Transparent to show Body Map */
             text-align: center; 
         }
         .section-title { color: var(--primary-blue); font-size: 1rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; display: block; }
         .section-header { font-size: 2.5rem; margin-bottom: 50px; color: var(--text-dark); }
-        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        
+        /* UPDATED GRID */
+        .features-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 30px; 
+        }
         
         .feature-card { background: var(--white); border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); transition: var(--transition); overflow: hidden; display: flex; flex-direction: column; }
         .feature-card:hover { transform: translateY(-10px); box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
         .feature-img { width: 100%; height: 220px; object-fit: cover; }
-        .feature-content { padding: 30px; }
-        .feature-content h3 { margin-bottom: 15px; font-size: 1.4rem; }
+        .feature-content { padding: 30px; text-align: center; }
+        
+        /* MODIFIED: Typography for Card Titles to force single line */
+        .feature-content h3 { 
+            margin-bottom: 15px; 
+            font-size: 1.2rem; 
+            white-space: nowrap; 
+            overflow: hidden; 
+            text-overflow: ellipsis; 
+        }
 
         /* NEW CSS FOR UMRAH PACKAGES */
         .umrah-price {
@@ -315,13 +342,38 @@
             margin: 10px 0;
             display: block;
         }
+        
+        /* UPDATED: THE MAGIC CENTERING FIX */
         .umrah-details {
             font-size: 0.9rem;
             color: var(--text-grey);
             margin-bottom: 15px;
             border-bottom: 1px solid #eee;
             padding-bottom: 10px;
+            
+            /* This centers the container... */
+            display: table;
+            margin: 0 auto;
+            /* ...but keeps the text inside strictly left aligned */
+            text-align: left;
         }
+        
+        /* UPDATED: Flex Row for Icon + Text */
+        .umrah-details p {
+            display: flex;
+            align-items: center; /* Vertically center icon and text */
+            margin-bottom: 8px;
+        }
+
+        /* UPDATED: Styles for Professional FontAwesome Icons */
+        .umrah-details p i {
+            color: var(--primary-blue);
+            width: 30px; /* Fixed width ensures all text starts at same vertical line */
+            text-align: center;
+            margin-right: 10px;
+            font-size: 1.1rem;
+        }
+
         .package-btn {
             display: inline-block;
             width: 100%;
@@ -340,12 +392,16 @@
             color: var(--white);
         }
 
-        .destinations { padding: 80px 0; }
+        /* UPDATED: Destinations Section - Centered Text */
+        .destinations { 
+            padding: 80px 0;
+            text-align: center; /* <--- FIX for Destinations Text */
+        }
         .destination-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
         .destination-card { border-radius: 15px; overflow: hidden; position: relative; height: 400px; cursor: pointer; }
         .destination-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
         .destination-card:hover img { transform: scale(1.1); }
-        .card-overlay { position: absolute; bottom: 0; left: 0; width: 100%; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); padding: 20px; color: var(--white); }
+        .card-overlay { position: absolute; bottom: 0; left: 0; width: 100%; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); padding: 20px; color: var(--white); text-align: left; /* Keep card text left-aligned for readability against image */ }
         .price { color: var(--primary-blue); font-weight: bold; font-size: 1.2rem; }
 
         /* --- FOOTER --- */
@@ -589,6 +645,13 @@
                         <p>Support and guides available in over 50 countries worldwide.</p>
                     </div>
                 </div>
+                <div class="feature-card scroll-hidden delay-400">
+                    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Experience" class="feature-img">
+                    <div class="feature-content">
+                        <h3>10+ Years Experience</h3>
+                        <p>Decades of expertise ensuring your journey is smooth and memorable.</p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -614,7 +677,7 @@
         </div>
     </section>
 
-    <section class="features" id="umrah-packages" style="background-color: #fff;">
+    <section class="features" id="umrah-packages" style="background-color: transparent;">
         <div class="container">
             <span class="section-title scroll-hidden">Spiritual Journeys</span>
             <h2 class="section-header scroll-hidden">Exclusive Umrah Packages</h2>
@@ -625,9 +688,9 @@
                     <div class="feature-content">
                         <h3>7 Days Economy</h3>
                         <div class="umrah-details">
-                            <p>🌙 4 Nights Makkah</p>
-                            <p>🌙 3 Nights Madinah</p>
-                            <p>✈️ Indirect Flights</p>
+                            <p><i class="fas fa-moon"></i> 4 Nights Makkah</p>
+                            <p><i class="fas fa-moon"></i> 3 Nights Madinah</p>
+                            <p><i class="fas fa-plane"></i> Indirect Flights</p>
                         </div>
                         <span class="umrah-price">PKR 145,000</span>
                     </div>
@@ -638,9 +701,9 @@
                     <div class="feature-content">
                         <h3>10 Days Saver</h3>
                         <div class="umrah-details">
-                            <p>🌙 5 Nights Makkah</p>
-                            <p>🌙 5 Nights Madinah</p>
-                            <p>🏨 3-Star Hotels</p>
+                            <p><i class="fas fa-moon"></i> 5 Nights Makkah</p>
+                            <p><i class="fas fa-moon"></i> 5 Nights Madinah</p>
+                            <p><i class="fas fa-hotel"></i> 3-Star Hotels</p>
                         </div>
                         <span class="umrah-price">PKR 165,000</span>
                     </div>
@@ -651,9 +714,9 @@
                     <div class="feature-content">
                         <h3>15 Days Standard</h3>
                         <div class="umrah-details">
-                            <p>🌙 8 Nights Makkah</p>
-                            <p>🌙 7 Nights Madinah</p>
-                            <p>🚌 Shared Transport</p>
+                            <p><i class="fas fa-moon"></i> 8 Nights Makkah</p>
+                            <p><i class="fas fa-moon"></i> 7 Nights Madinah</p>
+                            <p><i class="fas fa-bus"></i> Shared Transport</p>
                         </div>
                         <span class="umrah-price">PKR 185,000</span>
                     </div>
@@ -664,9 +727,9 @@
                     <div class="feature-content">
                         <h3>21 Days Long Stay</h3>
                         <div class="umrah-details">
-                            <p>🌙 11 Nights Makkah</p>
-                            <p>🌙 10 Nights Madinah</p>
-                            <p>🥣 Breakfast Included</p>
+                            <p><i class="fas fa-moon"></i> 11 Nights Makkah</p>
+                            <p><i class="fas fa-moon"></i> 10 Nights Madinah</p>
+                            <p><i class="fas fa-utensils"></i> Breakfast Included</p>
                         </div>
                         <span class="umrah-price">PKR 210,000</span>
                     </div>
@@ -677,9 +740,9 @@
                     <div class="feature-content">
                         <h3>7 Days 5-Star VIP</h3>
                         <div class="umrah-details">
-                            <p>🌙 Clock Tower Hotel</p>
-                            <p>🌙 Pullman Madinah</p>
-                            <p>🚗 Private Transport</p>
+                            <p><i class="fas fa-hotel"></i> Clock Tower Hotel</p>
+                            <p><i class="fas fa-hotel"></i> Pullman Madinah</p>
+                            <p><i class="fas fa-car"></i> Private Transport</p>
                         </div>
                         <span class="umrah-price">PKR 280,000</span>
                     </div>
@@ -690,9 +753,9 @@
                     <div class="feature-content">
                         <h3>10 Days Group</h3>
                         <div class="umrah-details">
-                            <p>🌙 Guided Tours</p>
-                            <p>🌙 Ziarat Included</p>
-                            <p>👥 Group Leader</p>
+                            <p><i class="fas fa-flag"></i> Guided Tours</p>
+                            <p><i class="fas fa-kaaba"></i> Ziarat Included</p>
+                            <p><i class="fas fa-users"></i> Group Leader</p>
                         </div>
                         <span class="umrah-price">PKR 160,000</span>
                     </div>
@@ -703,9 +766,9 @@
                     <div class="feature-content">
                         <h3>15 Days Executive</h3>
                         <div class="umrah-details">
-                            <p>🌙 Close to Haram</p>
-                            <p>🌙 4-Star Hotels</p>
-                            <p>✈️ Direct Flights</p>
+                            <p><i class="fas fa-map-marker-alt"></i> Close to Haram</p>
+                            <p><i class="fas fa-star"></i> 4-Star Hotels</p>
+                            <p><i class="fas fa-plane-departure"></i> Direct Flights</p>
                         </div>
                         <span class="umrah-price">PKR 225,000</span>
                     </div>
@@ -716,9 +779,9 @@
                     <div class="feature-content">
                         <h3>Ramadan First 10</h3>
                         <div class="umrah-details">
-                            <p>🌙 10 Days of Mercy</p>
-                            <p>🌙 Full Board Meals</p>
-                            <p>🚌 Shuttle Service</p>
+                            <p><i class="fas fa-moon"></i> 10 Days of Mercy</p>
+                            <p><i class="fas fa-utensils"></i> Full Board Meals</p>
+                            <p><i class="fas fa-bus"></i> Shuttle Service</p>
                         </div>
                         <span class="umrah-price">PKR 250,000</span>
                     </div>
@@ -729,9 +792,9 @@
                     <div class="feature-content">
                         <h3>Ramadan Last 10</h3>
                         <div class="umrah-details">
-                            <p>🌙 Laylatul Qadr</p>
-                            <p>🌙 Eid in Makkah</p>
-                            <p>🏨 Premium Hotels</p>
+                            <p><i class="fas fa-moon"></i> Laylatul Qadr</p>
+                            <p><i class="fas fa-mosque"></i> Eid in Makkah</p>
+                            <p><i class="fas fa-star"></i> Premium Hotels</p>
                         </div>
                         <span class="umrah-price">PKR 350,000</span>
                     </div>
@@ -742,9 +805,9 @@
                     <div class="feature-content">
                         <h3>Family Package</h3>
                         <div class="umrah-details">
-                            <p>🌙 Quad Sharing</p>
-                            <p>🌙 Kid Friendly</p>
-                            <p>🚗 Private SUV</p>
+                            <p><i class="fas fa-bed"></i> Quad Sharing</p>
+                            <p><i class="fas fa-child"></i> Kid Friendly</p>
+                            <p><i class="fas fa-car"></i> Private SUV</p>
                         </div>
                         <span class="umrah-price">PKR 140,000</span>
                     </div>
@@ -755,9 +818,9 @@
                     <div class="feature-content">
                         <h3>Couple Package</h3>
                         <div class="umrah-details">
-                            <p>🌙 Double Room</p>
-                            <p>🌙 5-Star Service</p>
-                            <p>✈️ Business Class</p>
+                            <p><i class="fas fa-bed"></i> Double Room</p>
+                            <p><i class="fas fa-star"></i> 5-Star Service</p>
+                            <p><i class="fas fa-plane"></i> Business Class</p>
                         </div>
                         <span class="umrah-price">PKR 400,000</span>
                     </div>
@@ -768,9 +831,9 @@
                     <div class="feature-content">
                         <h3>Short & Sweet</h3>
                         <div class="umrah-details">
-                            <p>🌙 5 Days Express</p>
-                            <p>🌙 Weekend Umrah</p>
-                            <p>✈️ Quick Transit</p>
+                            <p><i class="fas fa-clock"></i> 5 Days Express</p>
+                            <p><i class="fas fa-calendar-week"></i> Weekend Umrah</p>
+                            <p><i class="fas fa-shipping-fast"></i> Quick Transit</p>
                         </div>
                         <span class="umrah-price">PKR 125,000</span>
                     </div>
