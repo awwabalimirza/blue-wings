@@ -52,16 +52,12 @@
         /* --- BODY BACKGROUND (MAP ONLY) --- */
         body {
             background-color: var(--warm-bg);
-            
-            /* World Map Background */
             background-image: linear-gradient(rgba(253, 252, 245, 0.94), rgba(253, 252, 245, 0.94)), 
                               url('https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg');
-            
             background-repeat: no-repeat;
             background-position: center;
             background-size: cover;
             background-attachment: fixed; 
-            
             color: var(--text-dark);
             line-height: 1.6;
             overflow-x: hidden;
@@ -85,7 +81,7 @@
             100% { transform: translateX(8px) translateY(-2px); }
         }
 
-        /* --- HEADER & NAVIGATION (STYLED WITH CURVES & SHADOW) --- */
+        /* --- HEADER & NAVIGATION --- */
         header {
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
@@ -254,7 +250,6 @@
             margin: -60px auto 50px; 
             position: relative;
             z-index: 10;
-            overflow: hidden; /* REQUIRED for curtain */
         }
 
         .trip-options {
@@ -268,6 +263,40 @@
             flex-wrap: wrap; 
         }
         .trip-options label { cursor: pointer; display: flex; align-items: center; gap: 5px; }
+
+        /* --- NEW ANIMATION STYLES FOR FORM --- */
+        
+        /* Base styles for the switching views */
+        #standard-view, #multi-city-view {
+            transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), filter 0.4s ease;
+            transform-origin: top center;
+        }
+
+        /* Class to slide/fade OUT */
+        .animating-out {
+            opacity: 0 !important;
+            transform: translateY(20px) scale(0.98) !important; /* Slide Down slightly */
+            filter: blur(4px); /* Blur effect */
+            pointer-events: none;
+        }
+
+        /* Class to prepare for slide IN (starting position) */
+        .animating-in-start {
+            opacity: 0 !important;
+            transform: translateY(-20px) scale(0.98) !important; /* Start slightly above */
+            filter: blur(4px);
+        }
+
+        /* Class to slide/fade IN (final position) */
+        .animating-in-end {
+            opacity: 1 !important;
+            transform: translateY(0) scale(1) !important;
+            filter: blur(0);
+        }
+
+        .hidden { display: none !important; }
+
+        /* ------------------------------------- */
 
         .flight-row {
             display: flex;
@@ -302,8 +331,6 @@
             margin-bottom: 12px;
             justify-self: center;
         }
-
-        .hidden { display: none !important; }
 
         .flight-group {
             flex: 1;
@@ -600,43 +627,6 @@
                 white-space: nowrap;
             }
         }
-
-/* --- CURTAIN TRANSITION EFFECT (SMOOTH) --- */
-.curtain-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(120deg,
-        rgba(0,174,239,0.95),
-        rgba(0,123,181,0.95));
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    z-index: 50;
-    transform: translateX(-110%);
-    pointer-events: none;
-    border-radius: 14px;
-}
-
-.curtain-overlay.animate-left {
-    animation: curtain-left 0.85s cubic-bezier(.4,0,.2,1) forwards;
-}
-
-.curtain-overlay.animate-right {
-    animation: curtain-right 0.85s cubic-bezier(.4,0,.2,1) forwards;
-}
-
-@keyframes curtain-left {
-    0% { transform: translateX(-110%); }
-    50% { transform: translateX(0%); }
-    100% { transform: translateX(110%); }
-}
-
-@keyframes curtain-right {
-    0% { transform: translateX(110%); }
-    50% { transform: translateX(0%); }
-    100% { transform: translateX(-110%); }
-}
-
-
     </style>
 </head>
 <body>
@@ -679,9 +669,6 @@
     <div class="container" id="booking">
         <form action="https://formsubmit.co/awwabalimirza56@gmail.com" method="POST" class="search-box scroll-hidden delay-200">
             
-            <!-- CURTAIN OVERLAY -->
-            <div class="curtain-overlay" id="curtain"></div>
-
             <input type="hidden" name="_subject" value="New Flight Quote Request!">
             <input type="hidden" name="_captcha" value="false">
             <input type="hidden" name="_next" value="https://bluewingsinternational.vercel.app/thankyou.html">
@@ -1059,59 +1046,74 @@
             });
         });
 
-        /* ---------- CURTAIN-INTEGRATED TOGGLE ---------- */
-function toggleTripType() {
-    const tripType = document.querySelector('input[name="trip_type"]:checked').value;
-    const standardView = document.getElementById('standard-view');
-    const multiCityView = document.getElementById('multi-city-view');
-    const curtain = document.getElementById('curtain');
+        /* ---------- SMOOTH ANIMATED TOGGLE LOGIC ---------- */
+        function toggleTripType() {
+            const tripType = document.querySelector('input[name="trip_type"]:checked').value;
+            const standardView = document.getElementById('standard-view');
+            const multiCityView = document.getElementById('multi-city-view');
+            
+            const checkoutInput = document.getElementById('check-out-date');
+            const stdOrigin = document.querySelector('input[name="origin_city"]');
+            const stdDest = document.querySelector('input[name="destination_city"]');
+            const stdDate = document.querySelector('input[name="check_in"]');
 
-    const checkoutInput = document.getElementById('check-out-date');
-    const stdOrigin = document.querySelector('input[name="origin_city"]');
-    const stdDest = document.querySelector('input[name="destination_city"]');
-    const stdDate = document.querySelector('input[name="check_in"]');
+            // Determine which view to show and which to hide
+            let viewToShow, viewToHide;
 
-    const prev = toggleTripType.prev || "Round Trip";
-    toggleTripType.prev = tripType;
-
-    curtain.classList.remove('animate-left', 'animate-right');
-    curtain.offsetWidth; // force reflow so animation always retriggers cleanly
-
-    const forward =
-        (prev === "Round Trip" && tripType !== "Round Trip") ||
-        (prev === "One Way" && tripType === "Multi-City");
-
-    curtain.classList.add(forward ? 'animate-left' : 'animate-right');
-
-    setTimeout(() => {
-        if (tripType === 'Multi-City') {
-            standardView.classList.add('hidden');
-            multiCityView.classList.remove('hidden');
-
-            stdOrigin.required = false;
-            stdDest.required = false;
-            stdDate.required = false;
-            checkoutInput.required = false;
-
-        } else {
-            standardView.classList.remove('hidden');
-            multiCityView.classList.add('hidden');
-
-            stdOrigin.required = true;
-            stdDest.required = true;
-            stdDate.required = true;
-
-            if (tripType === 'One Way') {
-                checkoutInput.disabled = true;
-                checkoutInput.value = '';
+            if (tripType === 'Multi-City') {
+                viewToShow = multiCityView;
+                viewToHide = standardView;
+                
+                // --- UPDATE VALIDATION RULES ---
+                stdOrigin.required = false;
+                stdDest.required = false;
+                stdDate.required = false;
                 checkoutInput.required = false;
-            } else {
                 checkoutInput.disabled = false;
-                checkoutInput.required = true;
+            } else {
+                viewToShow = standardView;
+                viewToHide = multiCityView;
+                
+                // --- UPDATE VALIDATION RULES ---
+                stdOrigin.required = true;
+                stdDest.required = true;
+                stdDate.required = true;
+
+                if (tripType === 'One Way') {
+                    checkoutInput.disabled = true;
+                    checkoutInput.value = '';
+                    checkoutInput.required = false;
+                } else {
+                    checkoutInput.disabled = false;
+                    checkoutInput.required = true;
+                }
             }
+
+            // Perform Transition Animation
+            if (!viewToShow.classList.contains('hidden')) return; // Already active
+
+            // 1. Animate OUT current view
+            viewToHide.classList.remove('animating-in-end');
+            viewToHide.classList.add('animating-out');
+
+            // 2. Wait for exit animation to complete (300ms matches CSS transition)
+            setTimeout(() => {
+                viewToHide.classList.add('hidden');
+                viewToHide.classList.remove('animating-out');
+
+                // 3. Prepare new view (Initial State: Hidden & Slightly offset)
+                viewToShow.classList.remove('hidden');
+                viewToShow.classList.add('animating-in-start');
+
+                // Force reflow/repaint so browser registers the start position
+                void viewToShow.offsetWidth; 
+
+                // 4. Animate IN new view
+                viewToShow.classList.remove('animating-in-start');
+                viewToShow.classList.add('animating-in-end');
+
+            }, 300);
         }
-    }, 425);
-}
 
 
         // Logic for Dynamic Multi-City Rows
