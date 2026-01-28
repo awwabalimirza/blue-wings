@@ -4,12 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <link rel="icon" href="11.png" type="image/png">
-    
-    <link rel="apple-touch-icon" href="11.png">
-
-    <link rel="icon" sizes="192x192" href="11.png">
-    <link rel="icon" sizes="512x512" href="11.png">
+    <link rel="icon" href="Images/11.png" type="image/png">
+    <link rel="apple-touch-icon" href="Images/11.png">
+    <link rel="icon" sizes="192x192" href="Images/11.png">
+    <link rel="icon" sizes="512x512" href="Images/11.png">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -17,7 +15,7 @@
     <meta name="apple-mobile-web-app-title" content="BlueWings">
     <meta property="og:site_name" content="BlueWings International">
     <meta property="og:title" content="BlueWings International">
-    <meta property="og:image" content="11.png"> <title>BlueWings International</title>
+    <meta property="og:image" content="Images/11.png"> <title>BlueWings International</title>
 
     <style>
         /* --- CSS VARIABLES & RESET --- */
@@ -52,8 +50,9 @@
         /* --- BODY BACKGROUND (MAP ONLY) --- */
         body {
             background-color: var(--warm-bg);
+            /* Updated Path: Images/map.svg */
             background-image: linear-gradient(rgba(253, 252, 245, 0.94), rgba(253, 252, 245, 0.94)), 
-                              url('https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg');
+                              url('Images/map.svg');
             background-repeat: no-repeat;
             background-position: center;
             background-size: cover;
@@ -175,7 +174,8 @@
             padding-top: 100px; 
             background: 
                 linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), 
-                url('1456.jpg');
+                /* Updated Path: Images/1456.jpg */
+                url('Images/1456.jpg');
             background-size: cover;
             background-position: center;
             display: flex;
@@ -646,7 +646,7 @@
         <nav>
             <div class="logo-container">
                 <a href="index.html">
-                    <img src="00.png" alt="Blue Wings Logo" class="logo-img" 
+                    <img src="Images/00.png" alt="Blue Wings Logo" class="logo-img" 
                          onerror="this.style.display='none'; document.querySelector('.logo-text').style.display='block';">
                     
                     <div class="logo-text">blue<span>Wings</span></div>
@@ -773,28 +773,28 @@
             <h2 class="section-header scroll-hidden">Travel Made Simple</h2>
             <div class="features-grid">
                 <div class="feature-card scroll-hidden delay-100">
-                    <img src="https://images.unsplash.com/photo-1570710891163-6d3b5c47248b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Airplane" class="feature-img">
+                    <img src="Images/pf.jpg" alt="Airplane" class="feature-img">
                     <div class="feature-content">
                         <h3>Best Flight Deals</h3>
                         <p>We partner with top airlines to get you the most competitive rates available.</p>
                     </div>
                 </div>
                 <div class="feature-card scroll-hidden delay-200">
-                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Luxury Hotel" class="feature-img">
+                    <img src="Images/hotel.jpg" alt="Luxury Hotel" class="feature-img">
                     <div class="feature-content">
                         <h3>Luxury Hotels</h3>
                         <p>Hand-picked accommodations that guarantee comfort and relaxation.</p>
                     </div>
                 </div>
                 <div class="feature-card scroll-hidden delay-300">
-                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Global Network" class="feature-img">
+                    <img src="Images/earth.jpg" alt="Global Network" class="feature-img">
                     <div class="feature-content">
                         <h3>Global Network</h3>
                         <p>Support and guides available in over 50 countries worldwide.</p>
                     </div>
                 </div>
                 <div class="feature-card scroll-hidden delay-400">
-                    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Experience" class="feature-img">
+                    <img src="Images/meeting.jpg" alt="Experience" class="feature-img">
                     <div class="feature-content">
                         <h3>10+ Years Experience</h3>
                         <p>Decades of expertise ensuring your journey is smooth and memorable.</p>
@@ -810,19 +810,19 @@
             <h2 class="section-header scroll-hidden">Popular Destinations</h2>
             <div class="destination-grid">
                 <div class="destination-card scroll-hidden delay-100">
-                    <img src="https://images.pexels.com/photos/2233416/pexels-photo-2233416.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Makkah">
+                    <img src="Images/mecca.jpeg" alt="Makkah">
                     <div class="card-overlay"><h3>Makkah, Saudi Arabia</h3><p class="price">From PKR 110,000</p></div>
                 </div>
                 <div class="destination-card scroll-hidden delay-200">
-                    <img src="https://images.pexels.com/photos/726484/pexels-photo-726484.jpeg?auto=compress&cs=tinysrgb&w=800" alt="London">
+                    <img src="Images/uk.jpeg" alt="London">
                     <div class="card-overlay"><h3>London, UK</h3><p class="price">From PKR 130,000</p></div>
                 </div>
                 <div class="destination-card scroll-hidden delay-300">
-                    <img src="https://images.pexels.com/photos/161901/paris-sunset-france-monument-161901.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Paris">
+                    <img src="Images/paris.jpeg" alt="Paris">
                     <div class="card-overlay"><h3>Paris, France</h3><p class="price">From PKR 150,000</p></div>
                 </div>
                 <div class="destination-card scroll-hidden delay-400">
-                    <img src="https://images.pexels.com/photos/3566136/pexels-photo-3566136.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Baku">
+                    <img src="Images/baku.jpeg" alt="Baku">
                     <div class="card-overlay"><h3>Baku, Azerbaijan</h3><p class="price">From PKR 95,000</p></div>
                 </div>
             </div>
@@ -836,7 +836,7 @@
             
             <div class="features-grid">
                 <div class="feature-card scroll-hidden delay-100">
-                    <img src="000.jpg" alt="Kaaba Crowd" class="feature-img">
+                    <img src="Images/000.jpg" alt="Kaaba Crowd" class="feature-img">
                     <div class="feature-content">
                         <h3>7 Days Economy</h3>
                         <div class="umrah-details">
@@ -849,7 +849,7 @@
                 </div>
 
                 <div class="feature-card scroll-hidden delay-100">
-                    <img src="525.jpg" alt="Masjid Nabawi" class="feature-img">
+                    <img src="Images/525.jpg" alt="Masjid Nabawi" class="feature-img">
                     <div class="feature-content">
                         <h3>10 Days Saver</h3>
                         <div class="umrah-details">
@@ -862,7 +862,7 @@
                 </div>
 
                 <div class="feature-card scroll-hidden delay-100">
-                    <img src="012.jpg" alt="Haram Courtyard" class="feature-img">
+                    <img src="Images/012.jpg" alt="Haram Courtyard" class="feature-img">
                     <div class="feature-content">
                         <h3>15 Days Standard</h3>
                         <div class="umrah-details">
@@ -875,7 +875,7 @@
                 </div>
 
                 <div class="feature-card scroll-hidden delay-100">
-                    <img src="52.jpg" alt="Makkah Skyline" class="feature-img">
+                    <img src="Images/52.jpg" alt="Makkah Skyline" class="feature-img">
                     <div class="feature-content">
                         <h3>21 Days Long Stay</h3>
                         <div class="umrah-details">
@@ -888,7 +888,7 @@
                 </div>
 
                 <div class="feature-card scroll-hidden delay-100">
-                    <img src="91.jpg" alt="Luxury Hotel View" class="feature-img">
+                    <img src="Images/91.jpg" alt="Luxury Hotel View" class="feature-img">
                     <div class="feature-content">
                         <h3>7 Days 5-Star VIP</h3>
                         <div class="umrah-details">
@@ -901,7 +901,7 @@
                 </div>
 
                 <div class="feature-card scroll-hidden delay-100">
-                    <img src="18.jpg" alt="Pilgrims Group" class="feature-img">
+                    <img src="Images/18.jpg" alt="Pilgrims Group" class="feature-img">
                     <div class="feature-content">
                         <h3>10 Days Group</h3>
                         <div class="umrah-details">
@@ -914,7 +914,7 @@
                 </div>
 
                 <div class="feature-card scroll-hidden delay-100">
-                    <img src="20.jpg" alt="Kaaba View" class="feature-img">
+                    <img src="Images/20.jpg" alt="Kaaba View" class="feature-img">
                     <div class="feature-content">
                         <h3>15 Days Executive</h3>
                         <div class="umrah-details">
@@ -927,7 +927,7 @@
                 </div>
 
                 <div class="feature-card scroll-hidden delay-100">
-                    <img src="https://images.unsplash.com/photo-1551041777-ed277b8dd348?auto=format&fit=crop&w=800&q=80" alt="Ramadan Lantern" class="feature-img">
+                    <img src="Images/madina.jpg" alt="Ramadan Lantern" class="feature-img">
                     <div class="feature-content">
                         <h3>Ramadan First 10</h3>
                         <div class="umrah-details">
@@ -940,7 +940,7 @@
                 </div>
 
                 <div class="feature-card scroll-hidden delay-100">
-                    <img src="808.jpg" alt="Night Prayer" class="feature-img">
+                    <img src="Images/808.jpg" alt="Night Prayer" class="feature-img">
                     <div class="feature-content">
                         <h3>Ramadan Last 10</h3>
                         <div class="umrah-details">
@@ -953,7 +953,7 @@
                 </div>
 
                 <div class="feature-card scroll-hidden delay-100">
-                    <img src="77.jpg" alt="Peaceful Mosque" class="feature-img">
+                    <img src="Images/77.jpg" alt="Peaceful Mosque" class="feature-img">
                     <div class="feature-content">
                         <h3>Family Package</h3>
                         <div class="umrah-details">
@@ -966,7 +966,7 @@
                 </div>
 
                 <div class="feature-card scroll-hidden delay-100">
-                    <img src="993.jpg" alt="Sunset Madinah" class="feature-img">
+                    <img src="Images/993.jpg" alt="Sunset Madinah" class="feature-img">
                     <div class="feature-content">
                         <h3>Couple Package</h3>
                         <div class="umrah-details">
@@ -979,7 +979,7 @@
                 </div>
 
                 <div class="feature-card scroll-hidden delay-100">
-                    <img src="06.jpg" alt="Airplane View" class="feature-img">
+                    <img src="Images/06.jpg" alt="Airplane View" class="feature-img">
                     <div class="feature-content">
                         <h3>Short & Sweet</h3>
                         <div class="umrah-details">
