@@ -6,12 +6,11 @@
     <link rel="icon" href="Images/11.png" type="image/png">
     <title>Request Sent | Blue Wings International</title>
     <style>
-        /* --- BRAND VARIABLES --- */
         :root {
             --primary-blue: #00AEEF; 
             --dark-blue: #007bb5;
-            --text-dark: #111827; /* Almost black */
-            --text-grey: #6b7280; /* Modern cool grey */
+            --text-dark: #111827; 
+            --text-grey: #6b7280; 
             --white: #fdfcf5;
         }
 
@@ -27,7 +26,6 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            /* Darker overlay for better contrast with the white card */
             background: linear-gradient(rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.6)), 
                         url('Images/1456.jpg') no-repeat center center fixed;
             background-size: cover;
@@ -37,28 +35,23 @@
             overflow: hidden;
         }
 
-        /* --- AIRLINE STYLE CARD --- */
         .card {
             background: var(--white);
-            /* Minimal top accent border like a ticket */
             border-top: 6px solid var(--primary-blue);
             padding: 70px 50px;
-            border-radius: 16px; /* Slightly tighter radius */
+            border-radius: 16px; 
             
-            /* Deep, premium shadow */
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
             
             max-width: 500px;
             width: 100%;
             position: relative;
             
-            /* Entry Animation */
             animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
             opacity: 0;
             transform: translateY(40px);
         }
 
-        /* --- ANIMATION STAGE --- */
         .animation-stage {
             width: 100%;
             height: 130px;
@@ -69,7 +62,6 @@
             align-items: center;
         }
 
-        /* --- PLANE WRAPPER --- */
         .icon-wrapper {
             position: absolute;
             width: 100%;
@@ -81,7 +73,6 @@
             animation: fadeOutPlane 0.5s ease 2.8s forwards; 
         }
 
-        /* --- PLANE IMAGE --- */
         .plane-box {
             width: 160px;
             position: relative;
@@ -99,7 +90,6 @@
             filter: drop-shadow(4px 10px 10px rgba(0,0,0,0.15));
         }
 
-        /* --- SHADOW --- */
         .plane-shadow {
             content: '';
             position: absolute;
@@ -116,12 +106,11 @@
             animation-delay: 0.5s;
         }
 
-        /* --- SUCCESS CHECKMARK --- */
         .success-icon {
             width: 90px;
             height: 90px;
             border-radius: 50%;
-            background: #f0f9ff; /* Very subtle blue tint */
+            background: #f0f9ff; 
             display: flex;
             align-items: center;
             justify-content: center;
@@ -144,7 +133,6 @@
             animation: drawCheck 0.8s ease 3.3s forwards;
         }
 
-        /* --- TYPOGRAPHY --- */
         h1 {
             color: var(--text-dark);
             margin-bottom: 15px;
@@ -161,13 +149,12 @@
             font-weight: 400;
         }
 
-        /* --- ACTION BUTTON --- */
         .btn {
             display: inline-block;
             background-color: var(--primary-blue);
             color: var(--white);
             padding: 15px 50px;
-            border-radius: 8px; /* Slightly squarer radius for professional look */
+            border-radius: 8px; 
             text-decoration: none;
             font-weight: 600;
             font-size: 1rem;
@@ -182,7 +169,6 @@
             box-shadow: 0 10px 15px -3px rgba(0, 174, 239, 0.4);
         }
 
-        /* --- KEYFRAME ANIMATIONS --- */
         @keyframes slideUpFade {
             to { opacity: 1; transform: translateY(0); }
         }

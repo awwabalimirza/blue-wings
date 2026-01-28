@@ -18,7 +18,6 @@
     <meta property="og:image" content="Images/11.png"> <title>BlueWings International</title>
 
     <style>
-        /* --- CSS VARIABLES & RESET --- */
         :root {
             --primary-blue: #00AEEF; 
             --dark-blue: #007bb5;
@@ -37,20 +36,16 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
-        /* --- SCROLL OFFSET FIX --- */
         html { scroll-behavior: smooth; }
         section, footer, #booking { scroll-margin-top: 100px; }
 
-        /* --- CUSTOM SCROLLBAR --- */
         ::-webkit-scrollbar { width: 12px; }
         ::-webkit-scrollbar-track { background: #f1f1f1; }
         ::-webkit-scrollbar-thumb { background-color: var(--primary-blue); border-radius: 10px; border: 3px solid #f1f1f1; }
         ::-webkit-scrollbar-thumb:hover { background-color: var(--dark-blue); }
 
-        /* --- BODY BACKGROUND (MAP ONLY) --- */
         body {
             background-color: var(--warm-bg);
-            /* Updated Path: Images/map.svg */
             background-image: linear-gradient(rgba(253, 252, 245, 0.94), rgba(253, 252, 245, 0.94)), 
                               url('Images/map.svg');
             background-repeat: no-repeat;
@@ -66,7 +61,6 @@
         ul { list-style: none; }
         img { max-width: 100%; display: block; }
 
-        /* --- ANIMATION CLASSES --- */
         .scroll-hidden { opacity: 0; filter: blur(5px); transform: translateX(-100px); transition: all 1s ease-out; }
         .scroll-show { opacity: 1; filter: blur(0); transform: translateX(0); }
         .delay-100 { transition-delay: 100ms; }
@@ -74,14 +68,11 @@
         .delay-300 { transition-delay: 300ms; }
         .delay-400 { transition-delay: 400ms; }
 
-        /* --- PLANE ANIMATION KEYFRAMES (HORIZONTAL) --- */
         @keyframes fly-motion {
-            /* Rotated 90deg to point right */
             0% { transform: translateX(-5px) rotate(90deg); }
             100% { transform: translateX(5px) rotate(90deg); }
         }
 
-        /* --- HEADER & NAVIGATION --- */
         header {
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
@@ -167,14 +158,12 @@
             color: var(--primary-blue);
         }
 
-        /* --- HERO SECTION --- */
         .hero {
             height: 95vh;
             margin-top: 0; 
             padding-top: 100px; 
             background: 
                 linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), 
-                /* Updated Path: Images/1456.jpg */
                 url('Images/1456.jpg');
             background-size: cover;
             background-position: center;
@@ -239,7 +228,6 @@
             box-shadow: 0 0 25px rgba(255, 255, 255, 0.8), 0 0 50px rgba(255, 255, 255, 0.4);
         }
 
-        /* --- SEARCH BOX --- */
         .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 
         .search-box {
@@ -265,7 +253,6 @@
         }
         .trip-options label { cursor: pointer; display: flex; align-items: center; gap: 5px; }
 
-        /* --- ANIMATION STYLES FOR FORM --- */
         #standard-view, #multi-city-view {
             transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), filter 0.4s ease;
             transform-origin: top center;
@@ -292,8 +279,6 @@
 
         .hidden { display: none !important; }
 
-        /* ------------------------------------- */
-
         .flight-row {
             display: flex;
             align-items: center;
@@ -302,7 +287,6 @@
             margin-bottom: 20px;
         }
 
-        /* UPDATED MULTI-CITY ROW CSS */
         .multi-city-row {
             display: grid;
             grid-template-columns: 1fr 80px 1fr 1fr; 
@@ -312,7 +296,7 @@
             background: #fcfcf9; 
             border-radius: 8px;
             border: 1px solid #eee;
-            align-items: flex-start; /* Align Top to keep labels matching */
+            align-items: flex-start; 
         }
         
         .multi-city-row h4 {
@@ -371,7 +355,6 @@
             line-height: 1.2;
         }
 
-        /* --- INPUT HEIGHTS --- */
         .input-wrapper input,
         .input-wrapper select,
         .search-btn {
@@ -414,7 +397,6 @@
         }
         .search-btn:hover { background: var(--dark-blue); }
 
-        /* --- FEATURES & DESTINATIONS --- */
         .features { 
             padding: 80px 0; 
             background-color: transparent;
@@ -514,7 +496,6 @@
         .card-overlay { position: absolute; bottom: 0; left: 0; width: 100%; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); padding: 20px; color: var(--white); text-align: left; }
         .price { color: var(--primary-blue); font-weight: bold; font-size: 1.2rem; }
 
-        /* --- FOOTER --- */
         footer { background-color: #0f172a; color: var(--white); padding: 60px 0 20px; }
         .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
         .footer-col h4 { font-size: 1.2rem; margin-bottom: 20px; color: var(--primary-blue); }
@@ -565,7 +546,6 @@
             box-shadow: 0 0 15px var(--primary-blue);
         }
 
-        /* --- MEDIA QUERIES --- */
         @media (max-width: 768px) {
             .hamburger { display: block; }
 
@@ -603,7 +583,6 @@
             }
             .flight-row { flex-direction: column; gap: 10px; }
             
-            /* On mobile, stack multi-city rows vertically again */
             .multi-city-row { 
                 display: flex;
                 flex-direction: column; 
@@ -617,14 +596,13 @@
 
             .flight-group { width: 100%; }
             
-            /* Updated Mobile Plane Rotation: Force 0deg to remain horizontal */
             .plane-separator { transform: rotate(0deg); margin: 10px 0; }
             
             .multi-city-row .plane-separator {
                 margin: 10px 0; 
                 width: 100%; 
                 margin-bottom: 10px;
-                padding-top: 0; /* Reset padding for mobile */
+                padding-top: 0; 
                 align-self: center; 
             }
 
@@ -1061,7 +1039,6 @@
             });
         });
 
-        /* ---------- SMOOTH ANIMATED TOGGLE LOGIC ---------- */
         function toggleTripType() {
             const tripType = document.querySelector('input[name="trip_type"]:checked').value;
             const standardView = document.getElementById('standard-view');
@@ -1072,14 +1049,12 @@
             const stdDest = document.querySelector('input[name="destination_city"]');
             const stdDate = document.querySelector('input[name="check_in"]');
 
-            // Determine which view to show and which to hide
             let viewToShow, viewToHide;
 
             if (tripType === 'Multi-City') {
                 viewToShow = multiCityView;
                 viewToHide = standardView;
                 
-                // --- UPDATE VALIDATION RULES ---
                 stdOrigin.required = false;
                 stdDest.required = false;
                 stdDate.required = false;
@@ -1089,7 +1064,6 @@
                 viewToShow = standardView;
                 viewToHide = multiCityView;
                 
-                // --- UPDATE VALIDATION RULES ---
                 stdOrigin.required = true;
                 stdDest.required = true;
                 stdDate.required = true;
@@ -1104,26 +1078,20 @@
                 }
             }
 
-            // Perform Transition Animation
-            if (!viewToShow.classList.contains('hidden')) return; // Already active
+            if (!viewToShow.classList.contains('hidden')) return; 
 
-            // 1. Animate OUT current view
             viewToHide.classList.remove('animating-in-end');
             viewToHide.classList.add('animating-out');
 
-            // 2. Wait for exit animation to complete (300ms matches CSS transition)
             setTimeout(() => {
                 viewToHide.classList.add('hidden');
                 viewToHide.classList.remove('animating-out');
 
-                // 3. Prepare new view (Initial State: Hidden & Slightly offset)
                 viewToShow.classList.remove('hidden');
                 viewToShow.classList.add('animating-in-start');
 
-                // Force reflow/repaint so browser registers the start position
                 void viewToShow.offsetWidth; 
 
-                // 4. Animate IN new view
                 viewToShow.classList.remove('animating-in-start');
                 viewToShow.classList.add('animating-in-end');
 
@@ -1131,7 +1099,6 @@
         }
 
 
-        // Logic for Dynamic Multi-City Rows
         const numDestinationsInput = document.getElementById('num-destinations');
         const multiCityContainer = document.getElementById('multi-city-container');
 
@@ -1170,7 +1137,6 @@
             }
         });
 
-        // Event Listener for Chain Reaction (Flight 1 Dest -> Flight 2 Origin)
         multiCityContainer.addEventListener('input', function(e) {
             if (e.target.name && e.target.name.includes('_Destination')) {
                 const currentVal = e.target.value;
