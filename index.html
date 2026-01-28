@@ -223,45 +223,87 @@
             flex-wrap: wrap;
         }
 
+        /* ============================
+           🎯 NEW HERO BUTTON ANIMATION
+           ============================ */
+
         .btn-hero {
-            padding: 12px 35px;
-            border-radius: 50px;
-            font-weight: 700;
+            position: relative;
+            padding: 14px 40px;
+            border-radius: 60px;
+            font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 1px;
             font-size: 0.9rem;
             text-decoration: none;
-            transition: all 0.4s ease;
+            overflow: hidden;
+            isolation: isolate;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-hero::before {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.7), transparent);
+            transform: translateX(-120%);
+            transition: transform 0.7s ease;
+            z-index: 0;
+        }
+
+        .btn-hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: inherit;
+            z-index: -1;
+        }
+
+        .btn-hero span {
             position: relative;
+            z-index: 2;
+        }
+
+        .btn-hero:hover::before {
+            transform: translateX(120%);
+        }
+
+        .btn-hero:hover {
+            transform: translateY(-6px) scale(1.04);
         }
 
         .glow-primary {
-            background-color: var(--primary-blue);
+            background: linear-gradient(135deg, #00AEEF, #007bb5);
             color: var(--white);
-            border: 2px solid var(--primary-blue);
-            box-shadow: 0 4px 15px rgba(0, 174, 239, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 174, 239, 0.5);
         }
 
         .glow-primary:hover {
-            transform: translateY(-5px);
-            background-color: var(--dark-blue);
-            border-color: var(--dark-blue);
-            box-shadow: 0 0 25px var(--primary-blue), 0 0 50px rgba(0, 174, 239, 0.6);
+            box-shadow: 
+                0 15px 35px rgba(0, 174, 239, 0.7),
+                0 0 25px rgba(0, 174, 239, 0.9);
         }
 
         .glow-secondary {
-            background-color: transparent;
+            background: transparent;
             color: var(--white);
             border: 2px solid var(--white);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 8px 25px rgba(255,255,255,0.3);
         }
 
         .glow-secondary:hover {
-            transform: translateY(-5px);
-            background-color: var(--white);
+            background: var(--white);
             color: var(--primary-blue);
-            box-shadow: 0 0 25px rgba(255, 255, 255, 0.8), 0 0 50px rgba(255, 255, 255, 0.4);
+            box-shadow: 
+                0 12px 30px rgba(255,255,255,0.6),
+                0 0 20px rgba(255,255,255,0.9);
         }
+
+        /* ============================ */
 
         .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 
@@ -684,8 +726,8 @@
             <p class="scroll-hidden delay-100">Experience the world with the comfort and style you deserve.</p>
             
             <div class="hero-btns scroll-hidden delay-200">
-                <a href="#booking" class="btn-hero glow-primary">Book a Flight</a>
-                <a href="#umrah-packages" class="btn-hero glow-secondary">View Packages</a>
+                <a href="#booking" class="btn-hero glow-primary"><span>Book a Flight</span></a>
+                <a href="#umrah-packages" class="btn-hero glow-secondary"><span>View Packages</span></a>
             </div>
         </div>
     </section>
@@ -1058,6 +1100,12 @@
     </footer>
 
     <script>
+        const today = new Date().toISOString().split('T')[0];
+
+        document.querySelectorAll('input[type="date"]').forEach(input => {
+            input.setAttribute('min', today);
+        });
+
         const hamburger = document.querySelector('.hamburger');
         const navLinks = document.querySelector('.nav-links');
 
@@ -1167,7 +1215,7 @@
                             </div>
                             <div class="input-wrapper">
                                 <label>Date</label>
-                                <input type="date" name="Flight_${i}_Date" required>
+                                <input type="date" name="Flight_${i}_Date" min="${today}" required>
                             </div>
                         </div>
                     `;
