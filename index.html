@@ -4,37 +4,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="Blue Wings International - Your trusted travel partner for flight bookings, Umrah packages, and worldwide destinations. Book flights to Makkah, London, Paris, and more at competitive prices.">
-    <meta name="keywords" content="flight booking, umrah packages, travel agency, cheap flights, Makkah, Madinah, international travel, Blue Wings">
+    <meta name="description" content="Blue Wings International - Your trusted travel partner.">
+    <meta name="keywords" content="flight booking, umrah packages, travel agency">
     <meta name="author" content="Blue Wings International">
     <meta name="robots" content="index, follow">
-
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://bluewingsinternational.vercel.app/">
-    <meta property="og:description" content="Experience the world with Blue Wings International. Best flight deals, luxury hotels, and exclusive Umrah packages.">
-
+    <meta property="og:description" content="Experience the world with Blue Wings International.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Blue Wings International - Your Travel Partner">
-    <meta name="twitter:description" content="Book flights, hotels, and Umrah packages with Blue Wings International.">
-
+    <meta name="twitter:title" content="Blue Wings International">
+    <meta name="twitter:description" content="Book flights, hotels, and Umrah packages.">
     <link rel="canonical" href="https://bluewingsinternational.vercel.app/">
-
     <link rel="icon" href="Images/11.png" type="image/png">
-    <link rel="apple-touch-icon" href="Images/11.png">
-    <link rel="icon" sizes="192x192" href="Images/11.png">
-    <link rel="icon" sizes="512x512" href="Images/11.png">
-
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <meta name="application-name" content="BlueWings">
-    <meta name="apple-mobile-web-app-title" content="BlueWings">
-    <meta property="og:site_name" content="BlueWings International">
-    <meta property="og:title" content="BlueWings International">
-    <meta property="og:image" content="Images/11.png">
-
     <title>Blue Wings International | Travel Agency</title>
-
     <style>
         :root {
             --primary-blue: #00AEEF;
@@ -779,7 +762,6 @@
             font-size: 1.2rem;
         }
 
-        /* FAQ Section */
         .faq-section {
             padding: 80px 0;
             background-color: transparent;
@@ -844,7 +826,6 @@
             padding: 0 25px 20px;
         }
 
-        /* Blog Section */
         .blog-section {
             padding: 80px 0;
             background-color: transparent;
@@ -1708,12 +1689,20 @@
             });
         });
 
+        function toggleInputState(container, isDisabled) {
+            const inputs = container.querySelectorAll('input, select');
+            inputs.forEach(input => {
+                input.disabled = isDisabled;
+            });
+        }
+
         function toggleTripType() {
             const tripType = document.querySelector('input[name="Trip Type"]:checked').value;
             const standardView = document.getElementById('standard-view');
             const multiCityView = document.getElementById('multi-city-view');
 
             const checkoutInput = document.getElementById('check-out-date');
+            
             const stdOrigin = document.querySelector('input[name="Origin City"]');
             const stdDest = document.querySelector('input[name="Destination City"]');
             const stdDate = document.querySelector('input[name="Check in"]');
@@ -1724,18 +1713,22 @@
                 viewToShow = multiCityView;
                 viewToHide = standardView;
 
-                stdOrigin.required = false;
-                stdDest.required = false;
-                stdDate.required = false;
-                checkoutInput.required = false;
-                checkoutInput.disabled = false;
+                stdOrigin.disabled = true;
+                stdDest.disabled = true;
+                stdDate.disabled = true;
+                checkoutInput.disabled = true;
+
+                toggleInputState(multiCityView, false);
+
             } else {
                 viewToShow = standardView;
                 viewToHide = multiCityView;
 
-                stdOrigin.required = true;
-                stdDest.required = true;
-                stdDate.required = true;
+                stdOrigin.disabled = false;
+                stdDest.disabled = false;
+                stdDate.disabled = false;
+
+                toggleInputState(multiCityView, true);
 
                 if (tripType === 'One Way') {
                     checkoutInput.disabled = true;
@@ -1809,19 +1802,16 @@
             if (e.target.name && e.target.name.includes(' Destination')) {
                 const currentVal = e.target.value;
                 const currentName = e.target.name;
-                // Splits "Flight 1 Destination" -> ["Flight", "1", "Destination"]
                 const parts = currentName.split(' '); 
                 const currentIndex = parseInt(parts[1]);
                 const nextIndex = currentIndex + 1;
                 
-                // Select input with name "Flight 2 Origin"
                 const nextOriginInput = document.querySelector(`input[name="Flight ${nextIndex} Origin"]`);
                 if (nextOriginInput) nextOriginInput.value = currentVal;
             }
 
             const row = e.target.closest('.multi-city-row');
             if (row) {
-                // Selects inputs ending with " Origin" or " Destination" inside the row
                 const origin = row.querySelector('input[name*=" Origin"]');
                 const dest = row.querySelector('input[name*=" Destination"]');
                 if (origin && dest) validateSameCity(origin, dest);
