@@ -1134,6 +1134,9 @@
             <input type="hidden" name="_subject" value="New Flight Quote Request!">
             <input type="hidden" name="_captcha" value="false">
             <input type="hidden" name="_next" value="https://bluewingsinternational.vercel.app/thankyou.html">
+            
+            <input type="hidden" name="Submission Time (PKT)" id="pkt-time">
+
             <div class="trip-options">
                 <label><input type="radio" name="Trip Type" value="Round Trip" checked onclick="toggleTripType()"> Round
                     Trip</label>
@@ -1922,6 +1925,23 @@
             element.classList.toggle('active');
             answer.classList.toggle('active');
         }
+
+        const form = document.querySelector('form');
+        form.addEventListener('submit', function() {
+            const now = new Date();
+            const timeOptions = { 
+                timeZone: 'Asia/Karachi', 
+                weekday: 'short', 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric', 
+                hour: '2-digit', 
+                minute: '2-digit', 
+                hour12: true 
+            };
+            const pktTime = now.toLocaleString('en-US', timeOptions);
+            document.getElementById('pkt-time').value = pktTime;
+        });
     </script>
 </body>
 
