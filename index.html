@@ -1875,17 +1875,31 @@
         document.querySelectorAll('.scroll-hidden').forEach((el) => observer.observe(el));
 
         const citiesList = [
-            "Makkah, Saudi Arabia", "Madinah, Saudi Arabia", "Riyadh, Saudi Arabia", "Jeddah, Saudi Arabia",
-            "London, UK", "Manchester, UK", "Birmingham, UK",
-            "New York, USA", "Los Angeles, USA", "Chicago, USA", "Houston, USA",
-            "Dubai, UAE", "Abu Dhabi, UAE", "Sharjah, UAE",
-            "Paris, France", "Nice, France",
-            "Karachi, Pakistan", "Lahore, Pakistan", "Islamabad, Pakistan", "Peshawar, Pakistan", "Multan, Pakistan",
-            "Istanbul, Turkey", "Antalya, Turkey",
-            "Toronto, Canada", "Vancouver, Canada",
-            "Sydney, Australia", "Melbourne, Australia",
-            "Tokyo, Japan", "Bangkok, Thailand", "Singapore, Singapore",
-            "Beijing, China", "Shanghai, China", "Hong Kong"
+        "Makkah, Saudi Arabia", "Madinah, Saudi Arabia", "Riyadh, Saudi Arabia", "Jeddah, Saudi Arabia",
+        "Dammam, Saudi Arabia", "Dubai, UAE", "Abu Dhabi, UAE", "Sharjah, UAE", "Doha, Qatar",
+        "Kuwait City, Kuwait", "Muscat, Oman", "Manama, Bahrain", "Amman, Jordan", "Beirut, Lebanon",
+        "London, UK", "Manchester, UK", "Birmingham, UK", "Edinburgh, UK", "Glasgow, UK", "Paris, France",
+        "Nice, France", "Lyon, France", "Marseille, France", "Istanbul, Turkey", "Antalya, Turkey",
+        "Ankara, Turkey", "Frankfurt, Germany", "Munich, Germany", "Berlin, Germany",
+        "Amsterdam, Netherlands", "Madrid, Spain", "Barcelona, Spain", "Rome, Italy", "Milan, Italy",
+        "Venice, Italy", "Zurich, Switzerland", "Geneva, Switzerland", "Vienna, Austria", 
+        "Brussels, Belgium", "Lisbon, Portugal", "Athens, Greece", "Dublin, Ireland", "Stockholm, Sweden",
+        "Copenhagen, Denmark", "Oslo, Norway", "Helsinki, Finland", "Prague, Czech Republic",
+        "Budapest, Hungary", "Warsaw, Poland","New York, USA", "Los Angeles, USA", "Chicago, USA",
+        "Houston, USA", "Atlanta, USA", "Dallas, USA", "Miami, USA", "San Francisco, USA",
+        "Washington D.C., USA", "Boston, USA", "Las Vegas, USA", "Orlando, USA", "Seattle, USA", 
+        "Toronto, Canada", "Vancouver, Canada", "Montreal, Canada", "Calgary, Canada", 
+        "Mexico City, Mexico", "Cancun, Mexico","Karachi, Pakistan", "Lahore, Pakistan",
+        "Islamabad, Pakistan", "Peshawar, Pakistan", "Multan, Pakistan", "Sialkot, Pakistan", 
+        "Faisalabad, Pakistan", "Tokyo, Japan", "Osaka, Japan", "Seoul, South Korea", "Beijing, China",
+        "Shanghai, China", "Guangzhou, China", "Shenzhen, China", "Hong Kong", "Bangkok, Thailand",
+        "Phuket, Thailand", "Singapore, Singapore", "Kuala Lumpur, Malaysia", "Jakarta, Indonesia",
+        "Bali, Indonesia", "Manila, Philippines", "Ho Chi Minh City, Vietnam", "Delhi, India",
+        "Colombo, Sri Lanka", "Dhaka, Bangladesh", "Sydney, Australia", "Melbourne, Australia",
+        "Brisbane, Australia", "Perth, Australia", "Auckland, New Zealand","Cairo, Egypt",
+        "Casablanca, Morocco", "Marrakech, Morocco", "Johannesburg, South Africa", "Cape Town, South Africa",
+        "Nairobi, Kenya", "Addis Ababa, Ethiopia", "Lagos, Nigeria", "São Paulo, Brazil", "Rio de Janeiro, Brazil",
+        "Buenos Aires, Argentina", "Bogota, Colombia", "Lima, Peru", "Santiago, Chile" 
         ];
         const dataList = document.getElementById('world-cities');
         citiesList.forEach(city => {
