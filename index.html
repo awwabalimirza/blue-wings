@@ -91,6 +91,7 @@
             display: block;
         }
 
+        /* --- WhatsApp Float --- */
         .whatsapp-float {
             position: fixed;
             width: 60px;
@@ -127,7 +128,7 @@
         }
 
         .whatsapp-float::after {
-            animation-delay: 1s; 
+            animation-delay: 1s;
         }
 
         .whatsapp-float:hover {
@@ -141,35 +142,19 @@
         }
 
         @keyframes wiggle-attention {
-            0%, 100% {
-                transform: rotate(0deg) scale(1);
-            }
-            5% {
-                transform: rotate(-12deg) scale(1.1);
-            }
-            10% {
-                transform: rotate(12deg) scale(1.1);
-            }
-            15% {
-                transform: rotate(-12deg) scale(1.1);
-            }
-            20% {
-                transform: rotate(0deg) scale(1);
-            }
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            5% { transform: rotate(-12deg) scale(1.1); }
+            10% { transform: rotate(12deg) scale(1.1); }
+            15% { transform: rotate(-12deg) scale(1.1); }
+            20% { transform: rotate(0deg) scale(1); }
         }
 
         @keyframes ripple-wave {
-            0% {
-                transform: scale(1);
-                opacity: 0.8;
-                border-width: 2px;
-            }
-            100% {
-                transform: scale(2.2);
-                opacity: 0;
-                border-width: 0px;
-            }
+            0% { transform: scale(1); opacity: 0.8; border-width: 2px; }
+            100% { transform: scale(2.2); opacity: 0; border-width: 0px; }
         }
+
+        /* --- Animations --- */
         .scroll-hidden {
             opacity: 0;
             filter: blur(5px);
@@ -183,32 +168,17 @@
             transform: translateX(0);
         }
 
-        .delay-100 {
-            transition-delay: 100ms;
-        }
-
-        .delay-200 {
-            transition-delay: 200ms;
-        }
-
-        .delay-300 {
-            transition-delay: 300ms;
-        }
-
-        .delay-400 {
-            transition-delay: 400ms;
-        }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        .delay-400 { transition-delay: 400ms; }
 
         @keyframes fly-motion {
-            0% {
-                transform: translateX(-5px) rotate(90deg);
-            }
-
-            100% {
-                transform: translateX(5px) rotate(90deg);
-            }
+            0% { transform: translateX(-5px) rotate(90deg); }
+            100% { transform: translateX(5px) rotate(90deg); }
         }
 
+        /* --- Header & Nav --- */
         header {
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
@@ -242,9 +212,7 @@
             transition: var(--transition);
         }
 
-        .logo-container:hover {
-            transform: scale(1.05);
-        }
+        .logo-container:hover { transform: scale(1.05); }
 
         .logo-img {
             height: 60px;
@@ -259,10 +227,7 @@
             display: none;
         }
 
-        .logo-text span {
-            color: #ccc;
-            font-weight: 300;
-        }
+        .logo-text span { color: #ccc; font-weight: 300; }
 
         .nav-links {
             display: flex;
@@ -290,13 +255,7 @@
             transition: width 0.3s ease;
         }
 
-        .nav-links a:not(.btn-primary)::after:hover {
-            color: var(--primary-blue);
-        }
-
-        .nav-links a:not(.btn-primary):hover::after {
-            width: 100%;
-        }
+        .nav-links a:not(.btn-primary):hover::after { width: 100%; }
 
         .btn-primary {
             background-color: var(--primary-blue);
@@ -328,6 +287,7 @@
             color: var(--primary-blue);
         }
 
+        /* --- Hero Section --- */
         .hero {
             height: 108vh;
             margin-top: 0;
@@ -408,18 +368,9 @@
             z-index: -1;
         }
 
-        .btn-hero span {
-            position: relative;
-            z-index: 2;
-        }
-
-        .btn-hero:hover::before {
-            transform: translateX(120%);
-        }
-
-        .btn-hero:hover {
-            transform: translateY(-6px) scale(1.04);
-        }
+        .btn-hero span { position: relative; z-index: 2; }
+        .btn-hero:hover::before { transform: translateX(120%); }
+        .btn-hero:hover { transform: translateY(-6px) scale(1.04); }
 
         .glow-primary {
             background: linear-gradient(135deg, #00AEEF, #007bb5);
@@ -450,6 +401,7 @@
             padding: 0 20px;
         }
 
+        /* --- Search Box --- */
         .search-box {
             background: var(--white);
             padding: 20px;
@@ -479,8 +431,7 @@
             gap: 5px;
         }
 
-        #standard-view,
-        #multi-city-view {
+        #standard-view, #multi-city-view {
             transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), filter 0.4s ease;
             transform-origin: top center;
         }
@@ -504,9 +455,7 @@
             filter: blur(0);
         }
 
-        .hidden {
-            display: none !important;
-        }
+        .hidden { display: none !important; }
 
         .flight-row {
             display: flex;
@@ -577,9 +526,7 @@
             width: 100%;
         }
 
-        .input-wrapper:last-child {
-            margin-bottom: 0;
-        }
+        .input-wrapper:last-child { margin-bottom: 0; }
 
         .input-wrapper label {
             display: block;
@@ -590,9 +537,7 @@
             line-height: 1.2;
         }
 
-        .input-wrapper input,
-        .input-wrapper select,
-        .search-btn {
+        .input-wrapper input, .input-wrapper select, .search-btn {
             width: 100%;
             height: 40px;
             padding: 0 15px;
@@ -604,8 +549,7 @@
             box-sizing: border-box;
         }
 
-        .input-wrapper input:focus,
-        .input-wrapper select:focus {
+        .input-wrapper input:focus, .input-wrapper select:focus {
             border-color: var(--primary-blue);
         }
 
@@ -620,9 +564,7 @@
             gap: 20px;
         }
 
-        .bottom-row .input-wrapper label {
-            min-height: 19px;
-        }
+        .bottom-row .input-wrapper label { min-height: 19px; }
 
         .search-btn {
             background: var(--primary-blue);
@@ -637,10 +579,9 @@
             margin-top: 0;
         }
 
-        .search-btn:hover {
-            background: var(--dark-blue);
-        }
+        .search-btn:hover { background: var(--dark-blue); }
 
+        /* --- Features Section --- */
         .features {
             padding: 80px 0;
             background-color: transparent;
@@ -676,6 +617,7 @@
             overflow: hidden;
             display: flex;
             flex-direction: column;
+            position: relative; /* Needed for badge positioning */
         }
 
         .feature-card:hover {
@@ -735,6 +677,31 @@
             font-size: 1.1rem;
         }
 
+        /* --- Package Badges --- */
+        .package-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 5;
+        }
+
+        .badge-ramadan {
+            background: linear-gradient(135deg, #f39c12, #d35400); /* Orange/Gold for Ramadan */
+        }
+
+        .badge-eid-ramadan {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad); /* Purple for Eid & Ramadan */
+        }
+
+        /* --- Destinations --- */
         .destinations {
             padding: 80px 0;
             text-align: center;
@@ -744,18 +711,6 @@
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 20px;
-        }
-
-        @media (max-width: 992px) {
-            .destination-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 576px) {
-            .destination-grid {
-                grid-template-columns: 1fr;
-            }
         }
 
         .destination-card {
@@ -773,9 +728,7 @@
             transition: transform 0.5s ease;
         }
 
-        .destination-card:hover img {
-            transform: scale(1.1);
-        }
+        .destination-card:hover img { transform: scale(1.1); }
 
         .card-overlay {
             position: absolute;
@@ -794,6 +747,7 @@
             font-size: 1.2rem;
         }
 
+        /* --- FAQ --- */
         .faq-section {
             padding: 80px 0;
             background-color: transparent;
@@ -813,9 +767,7 @@
             transition: var(--transition);
         }
 
-        .faq-item:hover {
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-        }
+        .faq-item:hover { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); }
 
         .faq-question {
             padding: 20px 25px;
@@ -840,9 +792,7 @@
             color: var(--primary-blue);
         }
 
-        .faq-question.active i {
-            transform: rotate(180deg);
-        }
+        .faq-question.active i { transform: rotate(180deg); }
 
         .faq-answer {
             max-height: 0;
@@ -858,81 +808,7 @@
             padding: 0 25px 20px;
         }
 
-        .blog-section {
-            padding: 80px 0;
-            background-color: transparent;
-        }
-
-        .blog-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-top: 50px;
-        }
-
-        .blog-card {
-            background: var(--white);
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
-            transition: var(--transition);
-        }
-
-        .blog-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
-        }
-
-        .blog-img {
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
-        }
-
-        .blog-content {
-            padding: 25px;
-        }
-
-        .blog-meta {
-            display: flex;
-            gap: 15px;
-            color: var(--text-grey);
-            font-size: 0.85rem;
-            margin-bottom: 15px;
-        }
-
-        .blog-meta span {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .blog-title {
-            font-size: 1.3rem;
-            color: var(--text-dark);
-            margin-bottom: 10px;
-            font-weight: 700;
-        }
-
-        .blog-excerpt {
-            color: var(--text-grey);
-            line-height: 1.6;
-            margin-bottom: 15px;
-        }
-
-        .read-more {
-            color: var(--primary-blue);
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            transition: var(--transition);
-        }
-
-        .read-more:hover {
-            gap: 10px;
-        }
-
+        /* --- Footer & Partners --- */
         footer {
             background-color: #0f172a;
             color: var(--white);
@@ -952,9 +828,7 @@
             color: var(--primary-blue);
         }
 
-        .footer-col ul li {
-            margin-bottom: 10px;
-        }
+        .footer-col ul li { margin-bottom: 10px; }
 
         .footer-col ul li a {
             color: #cbd5e1;
@@ -1004,118 +878,11 @@
             background: transparent;
         }
 
-        .social-icons a i {
-            line-height: 1;
-        }
-
         .social-icons a:hover {
             background-color: var(--primary-blue);
             color: var(--white);
             transform: translateY(-5px);
             box-shadow: 0 0 15px var(--primary-blue);
-        }
-
-        @media (max-width: 768px) {
-            .hamburger {
-                display: block;
-            }
-
-            .nav-links {
-                position: absolute;
-                top: 80px;
-                left: 0;
-                width: 100%;
-                background: var(--white);
-                flex-direction: column;
-                text-align: center;
-                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
-                display: flex;
-                max-height: 0;
-                opacity: 0;
-                overflow: hidden;
-                transform: translateY(-20px);
-                transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-                padding: 0;
-            }
-
-            .nav-links.active {
-                max-height: 500px;
-                opacity: 1;
-                transform: translateY(0);
-                padding: 20px;
-            }
-
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-
-            .hero {
-                background-position: 75% center;
-            }
-
-            .search-box {
-                margin: -50px 20px 50px;
-                padding: 20px;
-            }
-
-            .flight-row {
-                flex-direction: column;
-                gap: 10px;
-            }
-
-            .multi-city-row {
-                display: flex;
-                flex-direction: column;
-                gap: 10px;
-            }
-
-            .multi-city-row h4 {
-                width: 100%;
-                text-align: left;
-            }
-
-            .flight-group {
-                width: 100%;
-            }
-
-            .plane-separator {
-                transform: rotate(0deg);
-                margin: 10px 0;
-            }
-
-            .multi-city-row .plane-separator {
-                margin: 10px 0;
-                width: 100%;
-                margin-bottom: 10px;
-                padding-top: 0;
-                align-self: center;
-            }
-
-            .bottom-row {
-                grid-template-columns: 1fr;
-            }
-
-            .search-btn {
-                width: 100%;
-                margin-top: 10px;
-            }
-
-            .bottom-row .input-wrapper:last-child label {
-                display: none;
-            }
-
-            nav {
-                padding: 0 20px;
-            }
-
-            .section-header {
-                font-size: 1.5rem;
-                white-space: normal;
-            }
-
-            .blog-grid {
-                grid-template-columns: 1fr;
-            }
         }
 
         .partners-section {
@@ -1138,9 +905,7 @@
             animation: scroll-infinite 25s linear infinite;
         }
 
-        .marquee-track:hover {
-            animation-play-state: paused;
-        }
+        .marquee-track:hover { animation-play-state: paused; }
 
         .partner-logo {
             display: flex;
@@ -1158,33 +923,17 @@
             max-width: 150px;
         }
 
-        .partner-logo:hover {
-            transform: scale(1.1);
-        }
+        .partner-logo:hover { transform: scale(1.1); }
 
         @keyframes scroll-infinite {
-            0% {
-                transform: translateX(0);
-            }
-            100% {
-               
-                transform: translateX(-50%);
-            }
-        }
-
-        @media (max-width: 768px) {
-           .partner-logo {
-                margin-right: 40px; 
-            }
-            .partner-logo img {
-                height: 35px;
-            }
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
         }
 
         .location-section {
             padding: 80px 0;
             text-align: center;
-            background-color: transparent; 
+            background-color: transparent;
         }
 
         .map-wrapper {
@@ -1192,8 +941,8 @@
             height: 300px;
             border-radius: 20px;
             overflow: hidden;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1); 
-            border: 5px solid var(--white); 
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            border: 5px solid var(--white);
             margin-top: 10px;
             position: relative;
         }
@@ -1205,10 +954,58 @@
             filter: saturate(1.1);
         }
 
+        /* --- Media Queries --- */
+        @media (max-width: 992px) {
+            .destination-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
         @media (max-width: 768px) {
-            .map-wrapper {
-                height: 300px; 
+            .hamburger { display: block; }
+            .nav-links {
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                text-align: center;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                display: flex;
+                max-height: 0;
+                opacity: 0;
+                overflow: hidden;
+                transform: translateY(-20px);
+                transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                padding: 0;
             }
+            .nav-links.active {
+                max-height: 500px;
+                opacity: 1;
+                transform: translateY(0);
+                padding: 20px;
+            }
+            .hero h1 { font-size: 2.5rem; }
+            .hero { background-position: 75% center; }
+            .search-box { margin: -50px 20px 50px; padding: 20px; }
+            .flight-row, .multi-city-row { flex-direction: column; gap: 10px; }
+            .multi-city-row { display: flex; }
+            .multi-city-row h4 { width: 100%; text-align: left; }
+            .flight-group { width: 100%; }
+            .plane-separator { transform: rotate(0deg); margin: 10px 0; }
+            .multi-city-row .plane-separator { margin: 10px 0; width: 100%; padding-top: 0; align-self: center; }
+            .bottom-row { grid-template-columns: 1fr; }
+            .search-btn { width: 100%; margin-top: 10px; }
+            .bottom-row .input-wrapper:last-child label { display: none; }
+            nav { padding: 0 20px; }
+            .section-header { font-size: 1.5rem; white-space: normal; }
+            .blog-grid { grid-template-columns: 1fr; }
+            .destination-grid { grid-template-columns: 1fr; }
+            .partner-logo { margin-right: 40px; }
+            .partner-logo img { height: 35px; }
+            .map-wrapper { height: 300px; }
+        }
+        @media (max-width: 576px) {
+            .destination-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -1236,7 +1033,7 @@
                 <li><a href="#booking" class="btn-primary" onclick="closeMenu()">Book Now</a></li>
             </ul>
 
-            <div class="hamburger"><span>&#9776;</span></div>
+            <div class="hamburger"><span>☰</span></div>
         </nav>
     </header>
 
@@ -1377,16 +1174,6 @@
                     <div class="partner-logo"><img src="Images/saudia.png" alt="Saudia" title="Saudia Airlines"></div>
                     <div class="partner-logo"><img src="Images/flydubai.png" alt="flydubai" title="flydubai"></div>
                     <div class="partner-logo"><img src="Images/airsial.png" alt="AirSial" title="AirSial"></div>
-                    <div class="partner-logo"><img src="Images/emirates.png" alt="Emirates" title="Emirates"></div>
-                    <div class="partner-logo"><img src="Images/qatar.png" alt="Qatar Airways" title="Qatar Airways"></div>
-                    <div class="partner-logo"><img src="Images/pia.png" alt="PIA" title="Pakistan International Airlines"></div>
-                    <div class="partner-logo"><img src="Images/airblue.png" alt="AirBlue" title="AirBlue"></div>
-                    <div class="partner-logo"><img src="Images/singapore.png" alt="Singapore Airlines" title="Singapore Airlines"></div>
-                    <div class="partner-logo"><img src="Images/etihad.png" alt="Etihad" title="Etihad Airways"></div>
-                    <div class="partner-logo"><img src="Images/turkish.png" alt="Turkish Airlines" title="Turkish Airlines"></div>
-                    <div class="partner-logo"><img src="Images/saudia.png" alt="Saudia" title="Saudia Airlines"></div>
-                    <div class="partner-logo"><img src="Images/flydubai.png" alt="flydubai" title="flydubai"></div>
-                    <div class="partner-logo"><img src="Images/airsial.png" alt="AirSial" title="AirSial"></div>
                 </div>
             </div>
         </div>
@@ -1468,161 +1255,216 @@
     <section class="features" id="umrah-packages" style="background-color: transparent;">
         <div class="container">
             <span class="section-title scroll-hidden">Spiritual Journeys</span>
-            <h2 class="section-header scroll-hidden">Exclusive Umrah Packages</h2>
+            <h2 class="section-header scroll-hidden">Exclusive Ramzan & Eid Packages</h2>
             <div class="features-grid">
+
                 <div class="feature-card scroll-hidden delay-100">
-                    <img src="Images/000.jpg" alt="Kaaba Crowd" class="feature-img">
+                    <div class="package-badge badge-eid-ramadan">Ramadan & Eid</div>
+                    <img src="Images/WhatsApp Image 2026-02-12 at 11.48.55 AM (1).jpeg" alt="Eid in Makkah" class="feature-img">
                     <div class="feature-content">
-                        <h3>7 Days Economy</h3>
+                        <h3>Eid in Makkah (21 Days)</h3>
                         <div class="umrah-details">
-                            <p><i class="fas fa-moon"></i> 4 Nights Makkah</p>
-                            <p><i class="fas fa-moon"></i> 3 Nights Madinah</p>
-                            <p><i class="fas fa-plane"></i> Indirect Flights</p>
+                            <p><i class="fas fa-calendar-alt"></i> 10 Mar - 30 Mar</p>
+                            <p><i class="fas fa-hotel"></i> Emaar Al Khair (800m)</p>
+                            <p><i class="fas fa-hotel"></i> Arkan Golden (150m)</p>
+                            <p><i class="fas fa-moon"></i> Nights: 11+7+2</p>
                         </div>
-                        <span class="umrah-price">PKR 145,000</span>
+                        <span class="umrah-price">PKR 332,500</span>
                     </div>
                 </div>
 
                 <div class="feature-card scroll-hidden delay-100">
-                    <img src="Images/525.jpg" alt="Masjid Nabawi" class="feature-img">
+                    <div class="package-badge badge-ramadan">Ramadan Only</div>
+                    <img src="Images/WhatsApp Image 2026-02-12 at 11.48.55 AM (2).jpeg" alt="Ramzan Package" class="feature-img">
                     <div class="feature-content">
-                        <h3>10 Days Saver</h3>
+                        <h3>Ramzan Package (15 Days)</h3>
                         <div class="umrah-details">
-                            <p><i class="fas fa-moon"></i> 5 Nights Makkah</p>
-                            <p><i class="fas fa-moon"></i> 5 Nights Madinah</p>
-                            <p><i class="fas fa-hotel"></i> 3-Star Hotels</p>
+                            <p><i class="fas fa-calendar-alt"></i> 21 Feb - 07 Mar</p>
+                            <p><i class="fas fa-hotel"></i> Kiswa Tower (Shuttle)</p>
+                            <p><i class="fas fa-hotel"></i> Burj Al Mukhtara (450m)</p>
+                            <p><i class="fas fa-moon"></i> Nights: 7+7</p>
                         </div>
-                        <span class="umrah-price">PKR 165,000</span>
+                        <span class="umrah-price">PKR 297,500</span>
                     </div>
                 </div>
 
                 <div class="feature-card scroll-hidden delay-100">
-                    <img src="Images/012.jpg" alt="Haram Courtyard" class="feature-img">
+                    <div class="package-badge badge-ramadan">Ramadan Only</div>
+                    <img src="Images/WhatsApp Image 2026-02-12 at 11.48.55 AM (3).jpeg" alt="Ramzan Package" class="feature-img">
                     <div class="feature-content">
-                        <h3>15 Days Standard</h3>
+                        <h3>Ramzan Package (15 Days)</h3>
                         <div class="umrah-details">
-                            <p><i class="fas fa-moon"></i> 8 Nights Makkah</p>
-                            <p><i class="fas fa-moon"></i> 7 Nights Madinah</p>
-                            <p><i class="fas fa-bus"></i> Shared Transport</p>
+                            <p><i class="fas fa-calendar-alt"></i> 03 Mar - 17 Mar</p>
+                            <p><i class="fas fa-hotel"></i> Fundaq Haris (800m)</p>
+                            <p><i class="fas fa-hotel"></i> Shaza Munawara (800m)</p>
+                            <p><i class="fas fa-moon"></i> Nights: 5+6+3</p>
                         </div>
-                        <span class="umrah-price">PKR 185,000</span>
+                        <span class="umrah-price">PKR 318,750</span>
                     </div>
                 </div>
 
                 <div class="feature-card scroll-hidden delay-100">
-                    <img src="Images/52.jpg" alt="Makkah Skyline" class="feature-img">
+                    <div class="package-badge badge-ramadan">Ramadan Only</div>
+                    <img src="Images/WhatsApp Image 2026-02-12 at 11.48.55 AM (4).jpeg" alt="Ramzan Package" class="feature-img">
                     <div class="feature-content">
-                        <h3>21 Days Long Stay</h3>
+                        <h3>Ramzan Package (21 Days)</h3>
                         <div class="umrah-details">
-                            <p><i class="fas fa-moon"></i> 11 Nights Makkah</p>
-                            <p><i class="fas fa-moon"></i> 10 Nights Madinah</p>
-                            <p><i class="fas fa-utensils"></i> Breakfast Included</p>
+                            <p><i class="fas fa-calendar-alt"></i> 05 Mar - 25 Mar</p>
+                            <p><i class="fas fa-hotel"></i> Fundaq Haris (800m)</p>
+                            <p><i class="fas fa-hotel"></i> Shaza Munawara (800m)</p>
+                            <p><i class="fas fa-moon"></i> Nights: 3+13+4</p>
                         </div>
-                        <span class="umrah-price">PKR 210,000</span>
+                        <span class="umrah-price">PKR 331,750</span>
                     </div>
                 </div>
 
                 <div class="feature-card scroll-hidden delay-100">
-                    <img src="Images/91.jpg" alt="Luxury Hotel View" class="feature-img">
+                    <div class="package-badge badge-ramadan">Ramadan Only</div>
+                    <img src="Images/WhatsApp Image 2026-02-12 at 11.48.55 AM (5).jpeg" alt="Ramzan Package" class="feature-img">
                     <div class="feature-content">
-                        <h3>7 Days 5-Star VIP</h3>
+                        <h3>Ramzan Package (21 Days)</h3>
                         <div class="umrah-details">
-                            <p><i class="fas fa-hotel"></i> Clock Tower Hotel</p>
-                            <p><i class="fas fa-hotel"></i> Pullman Madinah</p>
-                            <p><i class="fas fa-car"></i> Private Transport</p>
+                            <p><i class="fas fa-calendar-alt"></i> 08 Mar - 28 Mar</p>
+                            <p><i class="fas fa-hotel"></i> Fundaq Haris (800m)</p>
+                            <p><i class="fas fa-hotel"></i> Shaza Munawara (800m)</p>
+                            <p><i class="fas fa-moon"></i> Nights: 3+13+4</p>
                         </div>
-                        <span class="umrah-price">PKR 280,000</span>
+                        <span class="umrah-price">PKR 335,550</span>
                     </div>
                 </div>
 
                 <div class="feature-card scroll-hidden delay-100">
-                    <img src="Images/18.jpg" alt="Pilgrims Group" class="feature-img">
+                    <div class="package-badge badge-ramadan">Ramadan Only</div>
+                    <img src="Images/WhatsApp Image 2026-02-12 at 11.48.55 AM (6).jpeg" alt="Ramzan Package" class="feature-img">
                     <div class="feature-content">
-                        <h3>10 Days Group</h3>
+                        <h3>Ramzan Package (15 Days)</h3>
                         <div class="umrah-details">
-                            <p><i class="fas fa-flag"></i> Guided Tours</p>
-                            <p><i class="fas fa-kaaba"></i> Ziarat Included</p>
-                            <p><i class="fas fa-users"></i> Group Leader</p>
+                            <p><i class="fas fa-calendar-alt"></i> 21 Feb - 07 Mar</p>
+                            <p><i class="fas fa-hotel"></i> Emaar Al Khair (800m)</p>
+                            <p><i class="fas fa-hotel"></i> Arkan Golden (150m)</p>
+                            <p><i class="fas fa-moon"></i> Nights: 9+5</p>
                         </div>
-                        <span class="umrah-price">PKR 160,000</span>
+                        <span class="umrah-price">PKR 298,000</span>
                     </div>
                 </div>
 
                 <div class="feature-card scroll-hidden delay-100">
-                    <img src="Images/20.jpg" alt="Kaaba View" class="feature-img">
+                    <div class="package-badge badge-ramadan">Ramadan Only</div>
+                    <img src="Images/WhatsApp Image 2026-02-12 at 11.48.55 AM (7).jpeg" alt="Exclusive Package" class="feature-img">
                     <div class="feature-content">
-                        <h3>15 Days Executive</h3>
+                        <h3>Exclusive Package (15 Days)</h3>
                         <div class="umrah-details">
-                            <p><i class="fas fa-map-marker-alt"></i> Close to Haram</p>
-                            <p><i class="fas fa-star"></i> 4-Star Hotels</p>
-                            <p><i class="fas fa-plane-departure"></i> Direct Flights</p>
+                            <p><i class="fas fa-calendar-alt"></i> 02 Mar - 16 Mar</p>
+                            <p><i class="fas fa-hotel"></i> Talal Mashad (750m)</p>
+                            <p><i class="fas fa-hotel"></i> Wisam Al Madina (850m)</p>
+                            <p><i class="fas fa-moon"></i> Nights: 5+6+3</p>
                         </div>
-                        <span class="umrah-price">PKR 225,000</span>
+                        <span class="umrah-price">PKR 341,500</span>
                     </div>
                 </div>
 
                 <div class="feature-card scroll-hidden delay-100">
-                    <img src="Images/madina.jpg" alt="Ramadan Lantern" class="feature-img">
+                    <div class="package-badge badge-ramadan">Ramadan Only</div>
+                    <img src="Images/WhatsApp Image 2026-02-12 at 11.48.55 AM (8).jpeg" alt="Exclusive Package" class="feature-img">
                     <div class="feature-content">
-                        <h3>Ramadan First 10</h3>
+                        <h3>Exclusive Package (15 Days)</h3>
                         <div class="umrah-details">
-                            <p><i class="fas fa-moon"></i> 10 Days of Mercy</p>
-                            <p><i class="fas fa-utensils"></i> Full Board Meals</p>
-                            <p><i class="fas fa-bus"></i> Shuttle Service</p>
+                            <p><i class="fas fa-calendar-alt"></i> 04 Mar - 18 Mar</p>
+                            <p><i class="fas fa-hotel"></i> Talal Mashad (750m)</p>
+                            <p><i class="fas fa-hotel"></i> Elaf Kuba (450m)</p>
+                            <p><i class="fas fa-moon"></i> Nights: 5+6+3</p>
                         </div>
-                        <span class="umrah-price">PKR 250,000</span>
+                        <span class="umrah-price">PKR 357,500</span>
                     </div>
                 </div>
 
                 <div class="feature-card scroll-hidden delay-100">
-                    <img src="Images/808.jpg" alt="Night Prayer" class="feature-img">
+                    <div class="package-badge badge-ramadan">Ramadan Only</div>
+                    <img src="Images/WhatsApp Image 2026-02-12 at 11.48.55 AM (9).jpeg" alt="Exclusive Package" class="feature-img">
                     <div class="feature-content">
-                        <h3>Ramadan Last 10</h3>
+                        <h3>Exclusive Package (15 Days)</h3>
                         <div class="umrah-details">
-                            <p><i class="fas fa-moon"></i> Laylatul Qadr</p>
-                            <p><i class="fas fa-mosque"></i> Eid in Makkah</p>
-                            <p><i class="fas fa-star"></i> Premium Hotels</p>
+                            <p><i class="fas fa-calendar-alt"></i> 06 Mar - 20 Mar</p>
+                            <p><i class="fas fa-hotel"></i> Talal Mashad (750m)</p>
+                            <p><i class="fas fa-hotel"></i> Burj Mowaddah (400m)</p>
+                            <p><i class="fas fa-moon"></i> Nights: 5+8+2</p>
                         </div>
-                        <span class="umrah-price">PKR 350,000</span>
+                        <span class="umrah-price">PKR 361,000</span>
                     </div>
                 </div>
 
                 <div class="feature-card scroll-hidden delay-100">
-                    <img src="Images/77.jpg" alt="Peaceful Mosque" class="feature-img">
+                    <div class="package-badge badge-ramadan">Ramadan Only</div>
+                    <img src="Images/WhatsApp Image 2026-02-12 at 11.48.55 AM (10).jpeg" alt="Exclusive Package" class="feature-img">
                     <div class="feature-content">
-                        <h3>Family Package</h3>
+                        <h3>Exclusive Package (21 Days)</h3>
                         <div class="umrah-details">
-                            <p><i class="fas fa-bed"></i> Quad Sharing</p>
-                            <p><i class="fas fa-child"></i> Kid Friendly</p>
-                            <p><i class="fas fa-car"></i> Private SUV</p>
+                            <p><i class="fas fa-calendar-alt"></i> 25 Feb - 17 Mar</p>
+                            <p><i class="fas fa-hotel"></i> Talal Mashad (750m)</p>
+                            <p><i class="fas fa-hotel"></i> Burj Mowaddah (400m)</p>
+                            <p><i class="fas fa-moon"></i> Nights: 3+10+7</p>
                         </div>
-                        <span class="umrah-price">PKR 140,000</span>
+                        <span class="umrah-price">PKR 399,000</span>
                     </div>
                 </div>
 
                 <div class="feature-card scroll-hidden delay-100">
-                    <img src="Images/993.jpg" alt="Sunset Madinah" class="feature-img">
+                    <div class="package-badge badge-ramadan">Ramadan Only</div>
+                    <img src="Images/WhatsApp Image 2026-02-12 at 11.48.55 AM (11).jpeg" alt="Exclusive Package" class="feature-img">
                     <div class="feature-content">
-                        <h3>Couple Package</h3>
+                        <h3>Exclusive Package (21 Days)</h3>
                         <div class="umrah-details">
-                            <p><i class="fas fa-bed"></i> Double Room</p>
-                            <p><i class="fas fa-star"></i> 5-Star Service</p>
-                            <p><i class="fas fa-plane"></i> Business Class</p>
+                            <p><i class="fas fa-calendar-alt"></i> 07 Mar - 27 Mar</p>
+                            <p><i class="fas fa-hotel"></i> Talal Mashad (750m)</p>
+                            <p><i class="fas fa-hotel"></i> Wisam Al Madina (850m)</p>
+                            <p><i class="fas fa-moon"></i> Nights: 6+10+4</p>
                         </div>
-                        <span class="umrah-price">PKR 400,000</span>
+                        <span class="umrah-price">PKR 371,500</span>
                     </div>
                 </div>
 
                 <div class="feature-card scroll-hidden delay-100">
-                    <img src="Images/06.jpg" alt="Airplane View" class="feature-img">
+                    <div class="package-badge badge-ramadan">Ramadan Only</div>
+                    <img src="Images/WhatsApp Image 2026-02-12 at 11.48.55 AM (12).jpeg" alt="Exclusive Package" class="feature-img">
                     <div class="feature-content">
-                        <h3>Short & Sweet</h3>
+                        <h3>Exclusive Package (21 Days)</h3>
                         <div class="umrah-details">
-                            <p><i class="fas fa-clock"></i> 5 Days Express</p>
-                            <p><i class="fas fa-calendar-week"></i> Weekend Umrah</p>
-                            <p><i class="fas fa-shipping-fast"></i> Quick Transit</p>
+                            <p><i class="fas fa-calendar-alt"></i> 06 Mar - 26 Mar</p>
+                            <p><i class="fas fa-hotel"></i> Talal Mashad (750m)</p>
+                            <p><i class="fas fa-hotel"></i> Elaf Kuba (450m)</p>
+                            <p><i class="fas fa-moon"></i> Nights: 6+10+4</p>
                         </div>
-                        <span class="umrah-price">PKR 125,000</span>
+                        <span class="umrah-price">PKR 380,500</span>
+                    </div>
+                </div>
+
+                <div class="feature-card scroll-hidden delay-100">
+                    <div class="package-badge badge-ramadan">Ramadan Only</div>
+                    <img src="Images/WhatsApp Image 2026-02-12 at 11.48.55 AM (13).jpeg" alt="Exclusive Package" class="feature-img">
+                    <div class="feature-content">
+                        <h3>Exclusive Package (21 Days)</h3>
+                        <div class="umrah-details">
+                            <p><i class="fas fa-calendar-alt"></i> 09 Mar - 29 Mar</p>
+                            <p><i class="fas fa-hotel"></i> Talal Mashad (750m)</p>
+                            <p><i class="fas fa-hotel"></i> Burj Mowaddah (400m)</p>
+                            <p><i class="fas fa-moon"></i> Nights: 7+10+3</p>
+                        </div>
+                        <span class="umrah-price">PKR 388,000</span>
+                    </div>
+                </div>
+
+                <div class="feature-card scroll-hidden delay-100">
+                    <div class="package-badge badge-eid-ramadan">Ramadan & Eid</div>
+                    <img src="Images/WhatsApp Image 2026-02-12 at 11.48.55 AM.jpeg" alt="Eid in Makkah" class="feature-img">
+                    <div class="feature-content">
+                        <h3>Eid in Makkah (21 Days)</h3>
+                        <div class="umrah-details">
+                            <p><i class="fas fa-calendar-alt"></i> 12 Mar - 01 Apr</p>
+                            <p><i class="fas fa-hotel"></i> Emaar Al Khair (800m)</p>
+                            <p><i class="fas fa-hotel"></i> Arkan Golden (150m)</p>
+                            <p><i class="fas fa-moon"></i> Nights: 9+9+2</p>
+                        </div>
+                        <span class="umrah-price">PKR 326,500</span>
                     </div>
                 </div>
 
@@ -1766,7 +1608,7 @@
                 </div>
             </div>
             <div class="copyright scroll-hidden">
-                <p>&copy; 2026 Blue Wings International. All Rights Reserved.</p>
+                <p>© 2026 Blue Wings International. All Rights Reserved.</p>
             </div>
         </div>
     </footer>
