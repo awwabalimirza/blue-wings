@@ -630,6 +630,7 @@
             height: 220px;
             object-fit: cover;
             object-position: top;
+            border-radius: 10px;
         }
 
         @media (max-width: 768px) {
@@ -639,6 +640,7 @@
                 object-fit: contain; 
                 padding: 5px;        
                 background-color: #f8f9fa; 
+                border-radius: 10px;
             }
         }
 
@@ -702,6 +704,22 @@
             color: #fff;
             box-shadow: 0 4px 10px rgba(0,0,0,0.2);
             z-index: 5;
+        }
+
+        .trip-type-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 2;
         }
 
         .badge-ramadan {
@@ -1231,34 +1249,43 @@
             <span class="section-title scroll-hidden">Top Locations</span>
             <h2 class="section-header scroll-hidden">Popular Destinations</h2>
             <div class="destination-grid" id="destinationGrid">
+                
                 <div class="destination-card scroll-hidden delay-100" data-price="110000" data-region="middle-east">
+                    <div class="trip-type-tag">Round Trip</div>
                     <img src="Images/mecca.jpeg" alt="Makkah">
                     <div class="card-overlay">
                         <h3>Makkah, Saudi Arabia</h3>
                         <p class="price">From PKR 150,000</p>
                     </div>
                 </div>
+
                 <div class="destination-card scroll-hidden delay-200" data-price="130000" data-region="europe">
+                    <div class="trip-type-tag">Round Trip</div>
                     <img src="Images/uk.jpeg" alt="London">
                     <div class="card-overlay">
                         <h3>London, UK</h3>
                         <p class="price">From PKR 250,000</p>
                     </div>
                 </div>
+
                 <div class="destination-card scroll-hidden delay-300" data-price="150000" data-region="europe">
+                    <div class="trip-type-tag">Round Trip</div>
                     <img src="Images/paris.jpeg" alt="Paris">
                     <div class="card-overlay">
                         <h3>Paris, France</h3>
                         <p class="price">From PKR 250,000</p>
                     </div>
                 </div>
+
                 <div class="destination-card scroll-hidden delay-400" data-price="95000" data-region="asia">
+                    <div class="trip-type-tag">Round Trip</div>
                     <img src="Images/baku.jpeg" alt="Baku">
                     <div class="card-overlay">
                         <h3>Baku, Azerbaijan</h3>
-                        <p class="price">From PKR 170,000</p>
+                        <p class="price">From PKR 160,000</p>
                     </div>
                 </div>
+
             </div>
         </div>
     </section>
