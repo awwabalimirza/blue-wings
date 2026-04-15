@@ -562,7 +562,8 @@
 
         .bottom-row {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            /* 1fr (Name), 1.6fr (Email), 0.8fr (Contact), 1fr (Passengers) */
+            grid-template-columns: 1fr 1.6fr 1.1fr 1fr;
             gap: 20px;
         }
 
@@ -1151,6 +1152,10 @@
                     <input type="text" name="Name" placeholder="e.g Mehar Ali" required>
                 </div>
                 <div class="input-wrapper">
+                    <label>Email Address</label>
+                    <input type="email" name="Email" placeholder="e.g abc@gmail.com" required>
+                </div>
+                <div class="input-wrapper">
                     <label>Contact No.</label>
                     <input type="tel" name="Contact Number" id="contact_number" placeholder="0300_ _ _ or +923 _ _ _"
                         required>
@@ -1170,8 +1175,7 @@
                         <option>10 Travelers</option>
                     </select>
                 </div>
-                <div class="input-wrapper">
-                    <label style="visibility: hidden;">Spacer</label>
+                <div class="input-wrapper" style="grid-column: 1 / -1;">
                     <button type="submit" class="search-btn">Request Flight</button>
                 </div>
             </div>
