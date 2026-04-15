@@ -1149,11 +1149,15 @@
             <div class="bottom-row">
                 <div class="input-wrapper">
                     <label>Full Name</label>
-                    <input type="text" name="Name" placeholder="e.g Mehar Ali" required>
+                    <input type="text" name="Name" placeholder="e.g Mehar Ali" 
+                        pattern="[A-Za-z\s]+" title="Full Name should only contain letters and spaces"
+                        oninput="this.value = this.value.replace(/[0-9]/g, '')" required>
                 </div>
                 <div class="input-wrapper">
                     <label>Email Address</label>
-                    <input type="email" name="Email" placeholder="e.g abc@gmail.com" required>
+                    <input type="email" name="Email" placeholder="e.g abc@gmail.com" 
+                        pattern="[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$" 
+                        title="Please enter a valid email address (e.g. user@domain.com)" required>
                 </div>
                 <div class="input-wrapper">
                     <label>Contact No.</label>
