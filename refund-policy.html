@@ -156,24 +156,46 @@
             100% { transform: scale(2.2); opacity: 0; border-width: 0px; }
         }
 
-        /* --- Animations --- */
-        .scroll-hidden {
+        /* --- Preloader --- */
+        .preloader {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: var(--warm-bg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 28px;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .preloader.loaded {
             opacity: 0;
-            filter: blur(5px);
-            transform: translateX(-100px);
-            transition: all 1s ease-out;
+            visibility: hidden;
+            pointer-events: none;
         }
 
-        .scroll-show {
-            opacity: 1;
-            filter: blur(0);
-            transform: translateX(0);
+        .preloader-spinner {
+            width: 52px;
+            height: 52px;
+            border: 4px solid rgba(0, 174, 239, 0.15);
+            border-top-color: var(--primary-blue);
+            border-radius: 50%;
+            animation: preloader-spin 0.8s linear infinite;
         }
 
-        .delay-100 { transition-delay: 100ms; }
-        .delay-200 { transition-delay: 200ms; }
-        .delay-300 { transition-delay: 300ms; }
-        .delay-400 { transition-delay: 400ms; }
+        .preloader-text {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-grey);
+        }
+
+        @keyframes preloader-spin {
+            to { transform: rotate(360deg); }
+        }
 
         @keyframes fly-motion {
             0% { transform: translateX(-5px) rotate(90deg); }
@@ -1043,6 +1065,13 @@
 
 <body>
 
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <img src="Images/00.png" alt="Blue Wings" style="height:60px; object-fit:contain;">
+        <div class="preloader-spinner"></div>
+        <span class="preloader-text">Loading</span>
+    </div>
+
     <header>
         <nav>
             <div class="logo-container">
@@ -1101,12 +1130,12 @@
 <footer id="about">
         <div class="container">
             <div class="footer-grid">
-                <div class="footer-col scroll-hidden delay-100">
+                <div class="footer-col">
                     <h4>Blue Wings International</h4>
                     <p>Your trusted partner in exploring the world. Making travel accessible, comfortable, and
                         memorable.</p>
                 </div>
-                <div class="footer-col scroll-hidden delay-200">
+                <div class="footer-col">
                     <h4>Quick Links</h4>
                     <ul>
                         <li><a href="index.html">Home</a></li>
@@ -1119,7 +1148,7 @@
                         <li><a href="index.html#booking">Book Now</a></li>
                     </ul>
                 </div>
-                <div class="footer-col scroll-hidden delay-300">
+                <div class="footer-col">
                     <h4>Contact Us</h4>
                     <ul class="contact-list">
                         <li>
@@ -1146,7 +1175,7 @@
                     </div>
                 </div>
             </div>
-            <div class="copyright scroll-hidden">
+            <div class="copyright">
                 <p>© 2026 Blue Wings International. All Rights Reserved.</p>
             </div>
         </div>
@@ -1180,14 +1209,12 @@
             });
         });
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) entry.target.classList.add('scroll-show');
-            });
-        }, {
-            threshold: 0.1
+        // --- Preloader ---
+        window.addEventListener('load', function() {
+            const preloader = document.getElementById('preloader');
+            preloader.classList.add('loaded');
+            setTimeout(() => preloader.remove(), 600);
         });
-        document.querySelectorAll('.scroll-hidden').forEach((el) => observer.observe(el));
     </script>
 </body>
 
