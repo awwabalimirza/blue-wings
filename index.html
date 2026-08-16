@@ -1040,17 +1040,18 @@
             }
             .hero h1 { font-size: 2.5rem; }
             .hero {
-                height: 100vh;
-                padding-top: 80px;
-                background-color: #b8d8e8;
-                background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url('Images/hero_m.jpg');
-                background-size: contain;
-                background-position: bottom center;
+                height: auto;
+                min-height: 75vh;
+                padding-top: 100px;
+                padding-bottom: 30px;
+                background: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)), url('Images/hero_m.jpg');
+                background-size: cover;
+                background-position: center;
                 background-repeat: no-repeat;
                 border-bottom-left-radius: 0;
                 border-bottom-right-radius: 0;
             }
-            .search-box { margin: -50px 20px 50px; padding: 20px; }
+            .search-box { margin: -30px 15px 40px; padding: 20px; }
             .flight-row, .multi-city-row { flex-direction: column; gap: 10px; }
             .multi-city-row { display: flex; }
             .multi-city-row h4 { width: 100%; text-align: left; }
